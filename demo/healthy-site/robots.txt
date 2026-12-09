@@ -1,0 +1,6 @@
+# Search, user-fetch and ads bots are welcome; training crawlers are the owner's call and are not judged here.
+User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+
+Sitemap: https://shop.example/sitemap.xml

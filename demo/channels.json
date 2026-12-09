@@ -1,0 +1,5 @@
+[
+  {"name": "Search", "spend": 4000, "conversions": 160, "revenue": 16000},
+  {"name": "Social", "spend": 3000, "conversions": 60,  "revenue": 6000},
+  {"name": "Email",  "spend": 500,  "conversions": 50,  "revenue": 7000}
+]
