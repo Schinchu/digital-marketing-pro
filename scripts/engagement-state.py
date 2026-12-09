@@ -34,7 +34,7 @@ Usage:
 
 All commands print JSON output to stdout; errors go to stderr with exit code 1.
 
-Author: Indranil Banerjee
+Maintainer: Schinchu (original work by Indranil Banerjee)
 Plugin: Digital Marketing Pro
 """
 

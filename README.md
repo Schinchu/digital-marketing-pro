@@ -335,7 +335,7 @@ Output: HTTP calls for the 8 executable connectors (Slack, HubSpot, Klaviyo, Sen
 | **OpenClaw** (formerly Clawdbot / Moltbot) | `openclaw plugins install git:github.com/Schinchu/digital-marketing-pro` | `openclaw.plugin.json` at repo root (also auto-detects `.claude-plugin/plugin.json` as Claude-compatible bundle) | Native plugin via `openclaw.plugin.json`; `skills` field points at `./skills`. Also installable via ClawHub marketplace (submission pending). |
 | **Grok** (xAI Build CLI) | `grok plugin install Schinchu/digital-marketing-pro` — or `grok plugin marketplace add Schinchu/digital-marketing-pro` then `grok plugin install digital-marketing-pro` (append `--trust` to skip the install confirmation) | `.grok-plugin/plugin.json` + `.grok-plugin/marketplace.json` ([Grok Build](https://docs.x.ai/build/features/skills-plugins-marketplaces) also reads the Claude Code manifests for compatibility; the native pair is the first-class lane) | Full skills support |
 
-**Why this works:** Agent Skills became an open standard in December 2025 (donated to the Agentic AI Foundation; adopted by **41+ agent products** by June 2026 — see ["Works on 40+ agent harnesses"](#works-on-40-agent-harnesses-via-the-agent-skills-open-standard) below). All 164 SKILL.md files in DM Pro are platform-portable as written. The sibling manifests are thin platform-specific wrappers around the same `skills/` directory — no skill duplication, no maintenance fork. The pattern is borrowed from Google's reference repo [`gemini-cli-extensions/data-agent-kit-starter-pack`](https://github.com/gemini-cli-extensions/data-agent-kit-starter-pack).
+**Why this works:** Agent Skills became an open standard in December 2025 (donated to the Agentic AI Foundation; adopted by **41+ agent products** by June 2026 — see ["Works on 40+ agent harnesses"](#works-on-40-agent-harnesses-via-the-agent-skills-open-standard) below). All 164 SKILL.md files in DM Pro are platform-portable as written. The sibling manifests are thin platform-specific wrappers around the same `skills/` directory — no skill duplication, no maintenance fork. The pattern is borrowed from Google's reference repo `gemini-cli-extensions/data-agent-kit-starter-pack`.
 
 **Recommended Claude Code version: current.** Claude Code has no plugin-level minimum-version field — `requiredMinimumVersion` is a *managed setting* that pins the host version for everyone, so a plugin cannot enforce it (DMP declared it in plugin.json from v3.12.0 to v3.31.1, where Claude Code silently stripped it; corrected in v3.32.0). Teams that want a floor set it in their own `settings.json` — see [`settings.json.example`](settings.json.example).
 
@@ -355,7 +355,7 @@ Beyond the 9 surfaces above where we ship a native manifest, DMP's 164 SKILL.md 
 | [Junie](https://junie.jetbrains.com) | JetBrains | Copy the skill folders into `.junie/skills/` (project) or `~/.junie/skills/`; Junie CLI also reads `.agents/skills/` in a trusted project, and `/skills` re-scans · [docs](https://junie.jetbrains.com/docs/agent-skills.html) |
 | [Gemini CLI](https://geminicli.com) | Google | Copy the skill folders into `~/.gemini/skills/` (or `~/.agents/skills/`) for all projects, or `.gemini/skills/` for one · [docs](https://geminicli.com/docs/cli/using-agent-skills/) |
 | [Roo Code](https://roocode.com) | Roo Code Inc. | Copy the skill folders into `.roo/skills/` (project) or `~/.roo/skills/` (global); `.agents/skills/` works too · [docs](https://docs.roocode.com/features/skills) |
-| [Cline](https://github.com/cline/cline) / [Windsurf](https://windsurf.com) | open-source VS Code agents | Cline: copy into `.cline/skills/` or `~/.cline/skills/` ([docs](https://docs.cline.bot/customization/skills)). Windsurf: copy into `.devin/skills/` (the legacy `.windsurf/skills/` is still read) ([docs](https://docs.devin.ai/desktop/cascade/skills)) |
+| Cline / [Windsurf](https://windsurf.com) | open-source VS Code agents | Cline: copy into `.cline/skills/` or `~/.cline/skills/` ([docs](https://docs.cline.bot/customization/skills)). Windsurf: copy into `.devin/skills/` (the legacy `.windsurf/skills/` is still read) ([docs](https://docs.devin.ai/desktop/cascade/skills)) |
 | [Kiro](https://kiro.dev) | Kiro | Spec-driven dev with Agent Skills support |
 | [Amp](https://ampcode.com) | Sourcegraph | Copy the skill folders into `.agents/skills/` (project) or `~/.config/agents/skills/` (this machine) · [docs](https://ampcode.com/manual/agent-skills) |
 | [Letta](https://letta.com) | Letta | Copy the skill folders into `.agents/skills/` (project) or `~/.letta/skills/` (all agents on this machine) · [docs](https://docs.letta.com/letta-agent/skills) |
@@ -366,12 +366,12 @@ Beyond the 9 surfaces above where we ship a native manifest, DMP's 164 SKILL.md 
 | [Emdash](https://emdash.sh) | General Action | Parallel git-worktree agents |
 | [Superconductor](https://superconductor.com) | Superconductor | Multiplayer cloud agents |
 | [Ona](https://ona.com) | Ona | Background cloud-agent fleet |
-| [Mistral Vibe](https://github.com/mistralai/mistral-vibe) | Mistral AI | Copy the skill folders into `.vibe/skills/` (project) or `~/.vibe/skills/`; `.agents/skills/` is read too · [docs](https://docs.mistral.ai/vibe/code/cli/skills) |
-| [VT Code](https://github.com/vinhnx/vtcode) | open-source | LLM-native code agent |
+| Mistral Vibe | Mistral AI | Copy the skill folders into `.vibe/skills/` (project) or `~/.vibe/skills/`; `.agents/skills/` is read too · [docs](https://docs.mistral.ai/vibe/code/cli/skills) |
+| VT Code | open-source | LLM-native code agent |
 | [Qodo](https://qodo.ai) | Qodo | Code integrity agent |
 | [Piebald](https://piebald.ai) | Piebald | Desktop agentic dev |
 | [Autohand Code CLI](https://autohand.ai) | Autohand | ReAct terminal agent |
-| [pi](https://github.com/badlogic/pi-mono) | open-source | Minimal terminal harness |
+| pi | open-source | Minimal terminal harness |
 | [Command Code](https://commandcode.ai) | Command Code | Coding-taste-learning agent |
 | [TRAE](https://trae.ai) | ByteDance | Adaptive AI IDE |
 | [Firebender](https://firebender.com) | Firebender | Android-native agent |
@@ -384,7 +384,7 @@ Beyond the 9 surfaces above where we ship a native manifest, DMP's 164 SKILL.md 
 | [Laravel Boost](https://laravel.com/docs/12.x/boost#agent-skills) | Laravel | Laravel-specific agent skills layer |
 | [Spring AI](https://spring.io/blog/2026/01/13/spring-ai-generic-agent-skills) | Spring | Java/Spring AI applications |
 | [Agentman](https://agentman.ai) | Agentman | Healthcare revenue-cycle agents |
-| [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) | Google | On-device mobile LLM agent |
+| Google AI Edge Gallery | Google | On-device mobile LLM agent |
 
 **Quick test on any of these platforms:**
 
@@ -758,7 +758,7 @@ Skip to `/digital-marketing-pro:campaign-plan`. Every individual surface (campai
 Yes — verified-real native manifests ship for all 9 surfaces (CC, Cowork, Codex, Cursor, Copilot CLI, Antigravity, Hermes Agent, OpenClaw, Grok). See [Supported surfaces](#supported-surfaces-v3470) above for per-platform install commands.
 
 **Q: I run my team on Anthropic Cowork. Does brand state persist between sessions?**
-Yes — but you need to run `/digital-marketing-pro:cowork-setup` once per team first (v3.12.0). Cowork's per-session filesystem is ephemeral, and `${CLAUDE_PLUGIN_DATA}` is too ([open issue #51398](https://github.com/anthropics/claude-code/issues/51398)). The setup wizard routes brand profiles + plans + reports through a Google Drive MCP so everything survives across sessions and is shared across the team. Multi-team isolation via per-team folder names.
+Yes — but you need to run `/digital-marketing-pro:cowork-setup` once per team first (v3.12.0). Cowork's per-session filesystem is ephemeral, and `${CLAUDE_PLUGIN_DATA}` is too (open issue #51398). The setup wizard routes brand profiles + plans + reports through a Google Drive MCP so everything survives across sessions and is shared across the team. Multi-team isolation via per-team folder names.
 
 **Q: What happens when a new Claude / OpenAI / Google model ships? Do I need to update the plugin?**
 No — the plugin uses a shared model curator (`scripts/resolve_model.py`) that resolves aliases (`latest-balanced-anthropic`, `latest-text-google`, etc.) at call time. When a model is deprecated, the curator auto-falls-forward to the replacement. `/digital-marketing-pro:doctor` reports registry age and severity (`ok` <60d / `warn` 60-119d / `urgent` ≥120d); when stale it prints the exact `python scripts/refresh_models.py` invocation to poll the provider APIs for drift. Plus `settings.json.example` ships a `fallbackModel` chain so Claude Code transparently swaps models on overload.
@@ -788,7 +788,7 @@ You're in the standard Claude chat app (browser `claude.ai` or the Claude Deskto
 Run `/reload-plugins` (Claude Code) or restart the Cowork chat session. If still missing, your Claude Code build may be too old for the plugin features DMP relies on — run `claude --version` and update via `npm install -g @anthropic-ai/claude-code` (DMP cannot enforce a minimum itself; see Supported surfaces).
 
 **"Brand profile vanishes between Cowork sessions"**
-Cowork's filesystem is per-session ephemeral — `~/.claude-marketing/` AND `${CLAUDE_PLUGIN_DATA}` both reset at session end ([open issue #51398](https://github.com/anthropics/claude-code/issues/51398)). Fix: run `/digital-marketing-pro:cowork-setup` once per team — it routes brand state through a Google Drive MCP so profiles survive across sessions and your whole team sees them. See [v3.12.0 release notes](#whats-new) for the why-and-how.
+Cowork's filesystem is per-session ephemeral — `~/.claude-marketing/` AND `${CLAUDE_PLUGIN_DATA}` both reset at session end (open issue #51398). Fix: run `/digital-marketing-pro:cowork-setup` once per team — it routes brand state through a Google Drive MCP so profiles survive across sessions and your whole team sees them. See [v3.12.0 release notes](#whats-new) for the why-and-how.
 
 **"`/digital-marketing-pro:doctor` says urgent (model registry stale)"**
 The model registry hasn't been refreshed for 60+ days — frontier models shift every ~6 weeks so deprecated IDs may start 404-ing. Fix: `ANTHROPIC_API_KEY=... OPENAI_API_KEY=... GEMINI_API_KEY=... EVOLINK_API_KEY=... python scripts/refresh_models.py`. The script polls each provider's `/v1/models` endpoint and reports drift versus our registry.

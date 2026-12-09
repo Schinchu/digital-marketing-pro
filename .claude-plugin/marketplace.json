@@ -38,5 +38,6 @@
       "category": "marketing",
       "homepage": "https://github.com/Schinchu/socialforge"
     }
-  ]
+  ],
+  "description": "Schinchu's marketing and content plugins for Claude Code: digital-marketing-pro, contentforge and socialforge."
 }
