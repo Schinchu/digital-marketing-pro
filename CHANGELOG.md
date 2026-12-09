@@ -16,6 +16,7 @@ Review, fixes and hardening for this fork:
 - **Housekeeping:** 34 unused imports removed from `scripts/`.
 - **Demo:** `python demo/run_demo.py` runs four scripts offline (a broken vs fixed site audit, A/B sample size, budget pacing, budget optimisation).
 - **Links:** repository, issue, install and marketplace links point to Schinchu/digital-marketing-pro; the original author's website, sponsor, star-history and sibling-plugin links were removed, and a `.claude-plugin/marketplace.json` lets `/plugin marketplace add Schinchu/digital-marketing-pro` work.
+- **Hermes adapter:** every one of the 164 skill descriptions was handed to Hermes mangled (YAML-escaped quotes left as `\"`, last character dropped). The adapter now reads frontmatter properly (PyYAML when present, a stdlib reader otherwise; both agree on all 164 skills) and passes `description` and `frontmatter` to `register_skill`, falling back to the old two-argument call. Checked against the Hermes source, not by running Hermes. `tests/test_hermes_contract.py`.
 - Tests: `test_budget_optimizer_optimum.py`, `test_agent_readiness_regressions.py`, `test_demo.py`.
 
 ---

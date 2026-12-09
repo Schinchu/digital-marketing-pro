@@ -33,10 +33,13 @@ Design principles
    metadata at register time so SKILL.md files don't need editing.
 
 Spec source: https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin
-Written for: Hermes Desktop v0.15.2 (June 2026 public preview); not re-tested on later Hermes releases
+Written for: Hermes Desktop v0.15.2 (June 2026 public preview). Contract re-checked on 2026-12-09 against
+the Hermes source (hermes_cli/plugins.py register_skill, hermes_cli/plugins_manifest.py), by reading it,
+not by running Hermes: see tests/test_hermes_contract.py.
 """
 from __future__ import annotations
 
+import json
 import logging
 import re
 from pathlib import Path
@@ -48,10 +51,46 @@ SKILLS_DIR = PLUGIN_ROOT / "skills"
 PLUGIN_VERSION = "3.47.0"
 
 
-def _parse_skill_frontmatter(skill_md_path: Path) -> dict:
-    """Extract name + description from a SKILL.md's YAML frontmatter.
+def _scalar(frontmatter_text: str, key: str) -> str:
+    """Read one top-level scalar from YAML frontmatter without PyYAML.
 
-    Returns {} on any parse failure rather than raising — a malformed skill
+    Handles plain, 'single-quoted' and "double-quoted" values (with their escapes) and the
+    folded / literal block forms (>, >-, |, |-), including values continued on indented lines.
+    The earlier regex left \\" in descriptions and dropped their last character."""
+    lines = frontmatter_text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(rf"^{re.escape(key)}:\s*(.*)$", line)
+        if not m:
+            continue
+        head = m.group(1).strip()
+        cont: list[str] = []
+        for nxt in lines[i + 1:]:
+            if nxt.strip() == "" or nxt[:1] in (" ", "\t"):
+                cont.append(nxt.strip())
+            else:
+                break
+        while cont and cont[-1] == "":
+            cont.pop()
+        if head[:1] in (">", "|"):
+            joiner = "\n" if head[0] == "|" else " "
+            return joiner.join(c for c in cont if c != "" or head[0] == "|").strip()
+        text = " ".join([head] + [c for c in cont if c]).strip()
+        if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
+            try:
+                return json.loads(text)  # YAML double-quoted escapes are a JSON superset for our use
+            except ValueError:
+                return text[1:-1].replace('\\"', '"')
+        if len(text) >= 2 and text[0] == "'" and text[-1] == "'":
+            return text[1:-1].replace("''", "'")
+        return text
+    return ""
+
+
+def _parse_skill_frontmatter(skill_md_path: Path) -> dict:
+    """Extract name + description (and, when PyYAML is installed, the whole frontmatter)
+    from a SKILL.md.
+
+    Returns {} on any parse failure rather than raising: a malformed skill
     should not block all the others from registering.
     """
     try:
@@ -66,15 +105,21 @@ def _parse_skill_frontmatter(skill_md_path: Path) -> dict:
     frontmatter_text = match.group(1)
 
     fields: dict = {}
+    try:
+        import yaml  # optional: preferred when present
+        loaded = yaml.safe_load(frontmatter_text)
+        if isinstance(loaded, dict):
+            fields["frontmatter"] = loaded
+            for key in ("name", "description"):
+                if loaded.get(key) is not None:
+                    fields[key] = " ".join(str(loaded[key]).split())
+            return fields
+    except Exception:  # no PyYAML, or YAML it cannot read: use the stdlib reader below
+        pass
     for key in ("name", "description"):
-        m = re.search(
-            rf'^{key}:\s*["\']?(.*?)["\']?\s*$',
-            frontmatter_text,
-            re.MULTILINE,
-        )
-        if m:
-            fields[key] = m.group(1).strip().rstrip('"\'')
-
+        value = _scalar(frontmatter_text, key)
+        if value:
+            fields[key] = " ".join(value.split())
     return fields
 
 
@@ -99,9 +144,20 @@ def _walk_skills() -> list[dict]:
             "dir_name": entry.name,
             "name": meta.get("name") or entry.name,
             "description": meta.get("description") or "",
+            "frontmatter": meta.get("frontmatter") or {},
             "skill_md_path": skill_md,
         })
     return discovered
+
+
+def _register_one(ctx, skill: dict) -> None:
+    """Hermes' register_skill(name, path, description="", frontmatter=None) takes the description
+    that skills_list shows. Older builds took (name, path) only, so fall back to that on TypeError."""
+    try:
+        ctx.register_skill(skill["name"], skill["skill_md_path"],
+                           description=skill["description"], frontmatter=skill["frontmatter"])
+    except TypeError:
+        ctx.register_skill(skill["name"], skill["skill_md_path"])
 
 
 def register(ctx) -> None:
@@ -138,7 +194,7 @@ def register(ctx) -> None:
     failed = 0
     for skill in skills:
         try:
-            ctx.register_skill(skill["name"], skill["skill_md_path"])
+            _register_one(ctx, skill)
             registered += 1
         except Exception as exc:  # pragma: no cover  (defensive only)
             failed += 1
