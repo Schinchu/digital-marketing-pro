@@ -28,7 +28,7 @@ Examples of unacceptable behavior:
 
 ## Scope
 
-This Code of Conduct applies within all community spaces (this repository, related repositories in the Neelverse Marketing Suite, Discussions, Issues, Pull Requests, social channels referencing the project), and also applies when an individual is officially representing the community in public spaces.
+This Code of Conduct applies within all community spaces (this repository, related repositories under github.com/Schinchu, Discussions, Issues, Pull Requests, social channels referencing the project), and also applies when an individual is officially representing the community in public spaces.
 
 ## Enforcement
 

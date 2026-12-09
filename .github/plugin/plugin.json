@@ -4,12 +4,11 @@
   "version": "3.47.0",
   "author": {
     "name": "Schinchu",
-    "email": "neel@neelverse.com",
     "url": "https://github.com/Schinchu"
   },
   "homepage": "https://github.com/Schinchu/digital-marketing-pro",
   "repository": "https://github.com/Schinchu/digital-marketing-pro",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "keywords": [
     "digital-marketing",
     "marketing-strategy",

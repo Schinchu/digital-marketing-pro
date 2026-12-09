@@ -48,7 +48,7 @@ FILE_ALLOWLIST = {
 # Line-level allowlist: cross-promotion is fine anywhere. A line mentioning a
 # sibling is allowed only if it is clearly promo/infra, i.e. contains one of:
 LINE_ALLOW_MARKERS = (
-    "github.com/indranilbanerjee/",  # links to the original author's other repos
+    "github.com/Schinchu/",           # links to the maintainer's other repos
     "/plugin install",               # marketplace install commands
 )
 

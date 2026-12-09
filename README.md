@@ -7,7 +7,7 @@ Run `/digital-marketing-pro:engagement` against each brand. Same 12-Part Strateg
 Open-source AI marketing plugin — **164 skills, 24 specialist agents, EU AI Act Article 50 ready, Cowork team-persistent**. Built for marketing agencies, in-house teams running 50–200 brands, and consultancies. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** + 35+ Agent Skills platforms. Maintained by [Schinchu](https://github.com/Schinchu).
 
 [![Version](https://img.shields.io/badge/version-3.47.0-blue.svg)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Schinchu/digital-marketing-pro?style=flat&logo=github&color=yellow)](https://github.com/Schinchu/digital-marketing-pro/stargazers)
 [![Tests](https://img.shields.io/badge/tests-1318%2F1318%20passing-brightgreen.svg)](tests/)
 [![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#works-on-40-agent-harnesses-via-the-agent-skills-open-standard)
@@ -77,7 +77,7 @@ Install, then ask in plain words. Each of these kinds of request reached the rig
 
 ### What it costs
 
-- **The plugin is free** (MIT-licensed).
+- **The plugin is free** (AGPL-3.0-licensed).
 - **Model usage (tokens).** On a subscription (Claude Pro, Max, Team or Enterprise in Claude Code or Cowork; a ChatGPT plan in Codex; a Cursor or Copilot plan; the same goes for other hosts' plans) the tokens count against your plan's usage limits instead of being billed per token; check your plan for any optional extra-usage billing. Only pay-as-you-go API-key users pay per token. Context (the skill listing, a skill's instructions, the documents it reads) uses context window and usage allowance for everyone, and money only for API users. A full engagement is a heavy user; `/usage` in Claude Code shows per-model consumption.
 - **Services you connect with your own keys** (ad, email and CRM platforms, SEO and data APIs such as Ahrefs or DataForSEO) are billed by those providers whatever plan you are on, and the money an action moves (an ad budget, a send) is spent on their side. Live writes wait for your typed `yes` first.
 
@@ -225,7 +225,7 @@ Other marketing plugins exist, including Anthropic's own marketing plugin and co
 | Where it runs | **9 native hosts**: Claude Code, Cowork, Codex, Cursor, Copilot CLI, Antigravity, Hermes, OpenClaw, Grok |
 | Live-write safety | **Single-use approval record for writes it sends itself; MCP writes: typed yes + host prompt** |
 | Tests | **1318 stdlib unittest** tests |
-| License | **MIT: no telemetry, no seats** |
+| License | **AGPL-3.0: no telemetry, no seats** |
 
 ---
 
@@ -263,7 +263,7 @@ Run `/digital-marketing-pro:engagement` and the plugin produces a full brand-str
 - **Part 11** — AI creative briefs (with current image- and video-model guidance and C2PA + deepfake-disclosure clauses)
 - **Part 12** — Continuous improvement loop
 
-Cost: the plugin is MIT-licensed and free. A full 12-part engagement writes about 50–60 documents, so it uses a lot of model tokens: on a subscription that counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token ([What it costs](#what-it-costs)).
+Cost: the plugin is AGPL-3.0-licensed and free. A full 12-part engagement writes about 50–60 documents, so it uses a lot of model tokens: on a subscription that counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token ([What it costs](#what-it-costs)).
 
 ---
 
@@ -746,7 +746,7 @@ Those are frameworks. DM Pro is a **packaged, opinionated methodology** with exp
 | Recommended for | Terminal workflows + scripting | Visual desktop workflows | Quick content | One-off questions |
 
 **Q: How much does a full engagement cost?**
-The plugin is free (MIT-licensed). A complete 12-part engagement writes ~50–60 documents, so it uses a lot of model tokens: on a subscription that counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token ([What it costs](#what-it-costs)). Track per-brand consumption via Claude Code v2.1.149+ `/usage` (now integrated into `/digital-marketing-pro:agency-dashboard`).
+The plugin is free (AGPL-3.0-licensed). A complete 12-part engagement writes ~50–60 documents, so it uses a lot of model tokens: on a subscription that counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token ([What it costs](#what-it-costs)). Track per-brand consumption via Claude Code v2.1.149+ `/usage` (now integrated into `/digital-marketing-pro:agency-dashboard`).
 
 **Q: Can I run multiple brands in parallel?**
 Yes. Each brand has its own `~/.claude-marketing/brands/<brand-slug>/` directory and Python script state. Switch with `/digital-marketing-pro:switch-brand`.
@@ -764,7 +764,7 @@ Yes — but you need to run `/digital-marketing-pro:cowork-setup` once per team 
 No — the plugin uses a shared model curator (`scripts/resolve_model.py`) that resolves aliases (`latest-balanced-anthropic`, `latest-text-google`, etc.) at call time. When a model is deprecated, the curator auto-falls-forward to the replacement. `/digital-marketing-pro:doctor` reports registry age and severity (`ok` <60d / `warn` 60-119d / `urgent` ≥120d); when stale it prints the exact `python scripts/refresh_models.py` invocation to poll the provider APIs for drift. Plus `settings.json.example` ships a `fallbackModel` chain so Claude Code transparently swaps models on overload.
 
 **Q: Is this an Anthropic product?**
-No — independent open-source plugin, MIT-licensed. Runs on Claude Code + Cowork.
+No — independent open-source plugin, AGPL-3.0-licensed. Runs on Claude Code + Cowork.
 
 **Q: I found a compliance rule that looks out of date.**
 [File an issue](https://github.com/Schinchu/digital-marketing-pro/issues) with the citation. Privacy and AI law change quarterly — DM Pro is actively maintained against the May 2026 reality but enforcement actions and amendments keep coming.
@@ -870,7 +870,7 @@ If a version stays the same but content changed (fast-iteration debugging): dele
 
 ## Credits
 
-Digital Marketing Pro is an MIT-licensed open-source project. This repository is maintained by [@Schinchu](https://github.com/Schinchu) and is based on the original MIT-licensed work of Indranil Banerjee; the original copyright notice is kept in [LICENSE](LICENSE).
+Digital Marketing Pro is an AGPL-3.0-licensed open-source project. This repository is maintained by [@Schinchu](https://github.com/Schinchu) and is based on the original AGPL-3.0-licensed work of Indranil Banerjee; the original copyright notice is kept in [LICENSE](LICENSE).
 
 **Why this plugin exists:** Most AI marketing tools generate isolated outputs that don't compose. The 12-Part Strategy Flow encodes the canonical sequence a real engagement actually needs: Stone-vs-Opinion intake, Four Core Documents, Client Validation, Two-Views Model, Decision Matrix, Growth Plan + Yearly Planner, channel fan-out, execution artefacts, creative briefs, continuous improvement loops.
 
@@ -890,7 +890,7 @@ PRs welcome — especially on compliance rules (privacy and AI law change fast),
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Free to use commercially.
+AGPL-3.0 — see [LICENSE](LICENSE). Free to use commercially under the AGPL terms: if you run a modified version as a network service, you must offer its source to its users.
 
 ---
 

@@ -9,7 +9,7 @@
   },
   "homepage": "https://github.com/Schinchu/digital-marketing-pro",
   "repository": "https://github.com/Schinchu/digital-marketing-pro.git",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "keywords": [
     "digital-marketing",
     "marketing-strategy",
@@ -69,8 +69,7 @@
     "gemini",
     "nano-banana-pro",
     "veo-3",
-    "gemini-omni",
-    "neelverse"
+    "gemini-omni"
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/Schinchu/digital-marketing-pro#readme",
