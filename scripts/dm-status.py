@@ -36,7 +36,7 @@ Exit codes:
     1  No brand profile / no active brand and brand argument missing
     2  Filesystem error reading state files
 
-Maintainer: Schinchu (original work by Indranil Banerjee)
+Maintainer: shubham-chinchalkar (original work by Indranil Banerjee)
 Plugin: Digital Marketing Pro
 """
 

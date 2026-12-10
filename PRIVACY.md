@@ -54,6 +54,6 @@ Campaign autopilot (`skills/context-engine/self-healing-ops-guide.md`) proposes 
 
 **Deleting your data.** Remove the folders listed above. Uninstalling the plugin through your host removes the plugin's own files.
 
-**Questions.** Open an issue at https://github.com/Schinchu/digital-marketing-pro/issues or use a private security advisory for anything sensitive.
+**Questions.** Open an issue at https://github.com/shubham-chinchalkar/digital-marketing-pro/issues or use a private security advisory for anything sensitive.
 
 The code is AGPL-3.0-licensed; see [LICENSE](LICENSE) for the terms of use.

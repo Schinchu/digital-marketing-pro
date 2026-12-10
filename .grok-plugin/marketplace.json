@@ -1,8 +1,8 @@
 {
   "name": "digital-marketing-pro",
   "owner": {
-    "name": "Schinchu",
-    "url": "https://github.com/Schinchu"
+    "name": "shubham-chinchalkar",
+    "url": "https://github.com/shubham-chinchalkar"
   },
   "description": "Marketplace source for the Digital Marketing Pro plugin",
   "plugins": [
@@ -13,9 +13,9 @@
       "category": "marketing",
       "source": {
         "source": "url",
-        "url": "https://github.com/Schinchu/digital-marketing-pro.git"
+        "url": "https://github.com/shubham-chinchalkar/digital-marketing-pro.git"
       },
-      "homepage": "https://github.com/Schinchu/digital-marketing-pro",
+      "homepage": "https://github.com/shubham-chinchalkar/digital-marketing-pro",
       "keywords": [
         "digital-marketing",
         "marketing-strategy",

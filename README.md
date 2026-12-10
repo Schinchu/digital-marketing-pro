@@ -4,11 +4,11 @@
 
 Run `/digital-marketing-pro:engagement` against each brand. Same 12-Part Strategy Flow, same Four Core Documents, same 61-step structure — auditable across the entire portfolio in about an hour per brand on a top-tier model (measured in 2026; your model and plan change the time). No more inconsistent depth between brands. No more "what did the last agency do?" mysteries. No more compliance gaps in regulated jurisdictions.
 
-Open-source AI marketing plugin — **164 skills, 24 specialist agents, EU AI Act Article 50 ready, Cowork team-persistent**. Built for marketing agencies, in-house teams running 50–200 brands, and consultancies. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** + 35+ Agent Skills platforms. Maintained by [Schinchu](https://github.com/Schinchu).
+Open-source AI marketing plugin — **164 skills, 24 specialist agents, EU AI Act Article 50 ready, Cowork team-persistent**. Built for marketing agencies, in-house teams running 50–200 brands, and consultancies. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** + 35+ Agent Skills platforms. Maintained by [shubham-chinchalkar](https://github.com/shubham-chinchalkar).
 
 [![Version](https://img.shields.io/badge/version-3.47.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/Schinchu/digital-marketing-pro?style=flat&logo=github&color=yellow)](https://github.com/Schinchu/digital-marketing-pro/stargazers)
+[![Stars](https://img.shields.io/github/stars/shubham-chinchalkar/digital-marketing-pro?style=flat&logo=github&color=yellow)](https://github.com/shubham-chinchalkar/digital-marketing-pro/stargazers)
 [![Tests](https://img.shields.io/badge/tests-1318%2F1318%20passing-brightgreen.svg)](tests/)
 [![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#works-on-40-agent-harnesses-via-the-agent-skills-open-standard)
 [![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Article%2050%20ready-darkred.svg)](skills/context-engine/compliance-rules.md)
@@ -18,12 +18,12 @@ Open-source AI marketing plugin — **164 skills, 24 specialist agents, EU AI Ac
 
 ```bash
 # Install — one command (Claude Code 2.1.292 or newer)
-claude plugin install digital-marketing-pro --marketplace Schinchu/digital-marketing-pro
+claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro
 ```
 
-Older Claude Code, or inside a session: `/plugin marketplace add Schinchu/digital-marketing-pro`, then `/plugin install digital-marketing-pro@schinchu-plugins`.
+Older Claude Code, or inside a session: `/plugin marketplace add shubham-chinchalkar/digital-marketing-pro`, then `/plugin install digital-marketing-pro@schinchu-plugins`.
 
-> If this saves you time, [give it a star ⭐](https://github.com/Schinchu/digital-marketing-pro/stargazers) — it's the single thing that helps other marketers find it.
+> If this saves you time, [give it a star ⭐](https://github.com/shubham-chinchalkar/digital-marketing-pro/stargazers) — it's the single thing that helps other marketers find it.
 
 ## How it works
 
@@ -88,7 +88,7 @@ Install, then ask in plain words. Each of these kinds of request reached the rig
 **Are you a marketer, agency owner, or content lead who doesn't live in a terminal?** Here's the fastest path:
 
 1. **Open [Anthropic Cowork](https://claude.com/cowork)** in your browser (no installation, no terminal, no command line). Sign in with your Claude account (Cowork usage counts against your plan).
-2. **Click your profile menu → Settings → Plugins → Add Marketplace.** Paste: `Schinchu/digital-marketing-pro`
+2. **Click your profile menu → Settings → Plugins → Add Marketplace.** Paste: `shubham-chinchalkar/digital-marketing-pro`
 3. **Find "Digital Marketing Pro" in the list → click Install.**
 4. **Type in chat:** *"Let's set up a brand for ACME Corp"* — Claude will walk you through brand setup (voice, audience, jurisdiction, competitors).
 5. **Then ask:** *"Run a full marketing engagement for ACME"* — and watch ~50–60 strategy documents get produced over the next ~60 minutes.
@@ -108,13 +108,13 @@ That's it. You never touched a command line. Your team Drive will hold the outpu
 One command from your terminal (Claude Code 2.1.292 or newer; it adds the marketplace if needed):
 
 ```bash
-claude plugin install digital-marketing-pro --marketplace Schinchu/digital-marketing-pro
+claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro
 ```
 
 Older Claude Code, or inside a session, takes two steps:
 
 ```bash
-/plugin marketplace add Schinchu/digital-marketing-pro
+/plugin marketplace add shubham-chinchalkar/digital-marketing-pro
 /plugin install digital-marketing-pro@schinchu-plugins
 ```
 
@@ -325,15 +325,15 @@ Output: HTTP calls for the 8 executable connectors (Slack, HubSpot, Klaviyo, Sen
 
 | Platform | Install command | Manifest path | Status |
 |---|---|---|---|
-| **Claude Code** CLI + IDE extensions | `claude plugin install digital-marketing-pro --marketplace Schinchu/digital-marketing-pro` (2.1.292+), or `/plugin marketplace add Schinchu/digital-marketing-pro` then `/plugin install digital-marketing-pro@schinchu-plugins` | `.claude-plugin/plugin.json` | Full support (canonical) |
-| **Anthropic Cowork** | Plugins UI → Add marketplace → `Schinchu/digital-marketing-pro` → Install | same `.claude-plugin/` files | Full support — no `/plugin` slash commands in Cowork (UI-only) |
-| **OpenAI Codex** CLI + IDE + App | `codex plugin marketplace add Schinchu/digital-marketing-pro` then `codex plugin add digital-marketing-pro@schinchu-plugins` | `.codex-plugin/plugin.json` (published OpenAI schema) | Full skills + MCP support |
-| **Cursor 2.5+** | In any Cursor Agent chat: `/add-plugin digital-marketing-pro@https://github.com/Schinchu/digital-marketing-pro` | `.cursor-plugin/plugin.json` (published Cursor JSON Schema) | Full skills + agents + commands support |
-| **GitHub Copilot CLI** | `copilot plugin marketplace add Schinchu/digital-marketing-pro` then `copilot plugin install digital-marketing-pro@schinchu-plugins` | `.github/plugin/plugin.json` (Copilot CLI also recognizes `.claude-plugin/plugin.json` as fallback) | Full skills + MCP support; subagents need `.agent.md` extension (open issue); skills run as `/skill-name` or by natural language |
-| **Google Antigravity 2.0** CLI + IDE | `agy plugin install https://github.com/Schinchu/digital-marketing-pro` | `gemini-extension.json` (at repo root, per Google's reference pattern) | Full skills + hooks support; subagents need `/agent` CLI spawning; slash commands fold into skills via `agy plugin import gemini` |
-| **Hermes Agent** (Nous Research) — Desktop + CLI on macOS / Windows / Linux | `hermes plugins install Schinchu/digital-marketing-pro` | `plugin.yaml` + `__init__.py` at repo root (Hermes native spec) | Native plugin — adapter walks `skills/` at register time and exposes all 164 skills via `ctx.register_skill()`. Targets Hermes Desktop v0.15.2+ (public preview June 2 2026). |
-| **OpenClaw** (formerly Clawdbot / Moltbot) | `openclaw plugins install git:github.com/Schinchu/digital-marketing-pro` | `openclaw.plugin.json` at repo root (also auto-detects `.claude-plugin/plugin.json` as Claude-compatible bundle) | Native plugin via `openclaw.plugin.json`; `skills` field points at `./skills`. Also installable via ClawHub marketplace (submission pending). |
-| **Grok** (xAI Build CLI) | `grok plugin install Schinchu/digital-marketing-pro` — or `grok plugin marketplace add Schinchu/digital-marketing-pro` then `grok plugin install digital-marketing-pro` (append `--trust` to skip the install confirmation) | `.grok-plugin/plugin.json` + `.grok-plugin/marketplace.json` ([Grok Build](https://docs.x.ai/build/features/skills-plugins-marketplaces) also reads the Claude Code manifests for compatibility; the native pair is the first-class lane) | Full skills support |
+| **Claude Code** CLI + IDE extensions | `claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro` (2.1.292+), or `/plugin marketplace add shubham-chinchalkar/digital-marketing-pro` then `/plugin install digital-marketing-pro@schinchu-plugins` | `.claude-plugin/plugin.json` | Full support (canonical) |
+| **Anthropic Cowork** | Plugins UI → Add marketplace → `shubham-chinchalkar/digital-marketing-pro` → Install | same `.claude-plugin/` files | Full support — no `/plugin` slash commands in Cowork (UI-only) |
+| **OpenAI Codex** CLI + IDE + App | `codex plugin marketplace add shubham-chinchalkar/digital-marketing-pro` then `codex plugin add digital-marketing-pro@schinchu-plugins` | `.codex-plugin/plugin.json` (published OpenAI schema) | Full skills + MCP support |
+| **Cursor 2.5+** | In any Cursor Agent chat: `/add-plugin digital-marketing-pro@https://github.com/shubham-chinchalkar/digital-marketing-pro` | `.cursor-plugin/plugin.json` (published Cursor JSON Schema) | Full skills + agents + commands support |
+| **GitHub Copilot CLI** | `copilot plugin marketplace add shubham-chinchalkar/digital-marketing-pro` then `copilot plugin install digital-marketing-pro@schinchu-plugins` | `.github/plugin/plugin.json` (Copilot CLI also recognizes `.claude-plugin/plugin.json` as fallback) | Full skills + MCP support; subagents need `.agent.md` extension (open issue); skills run as `/skill-name` or by natural language |
+| **Google Antigravity 2.0** CLI + IDE | `agy plugin install https://github.com/shubham-chinchalkar/digital-marketing-pro` | `gemini-extension.json` (at repo root, per Google's reference pattern) | Full skills + hooks support; subagents need `/agent` CLI spawning; slash commands fold into skills via `agy plugin import gemini` |
+| **Hermes Agent** (Nous Research) — Desktop + CLI on macOS / Windows / Linux | `hermes plugins install shubham-chinchalkar/digital-marketing-pro` | `plugin.yaml` + `__init__.py` at repo root (Hermes native spec) | Native plugin — adapter walks `skills/` at register time and exposes all 164 skills via `ctx.register_skill()`. Targets Hermes Desktop v0.15.2+ (public preview June 2 2026). |
+| **OpenClaw** (formerly Clawdbot / Moltbot) | `openclaw plugins install git:github.com/shubham-chinchalkar/digital-marketing-pro` | `openclaw.plugin.json` at repo root (also auto-detects `.claude-plugin/plugin.json` as Claude-compatible bundle) | Native plugin via `openclaw.plugin.json`; `skills` field points at `./skills`. Also installable via ClawHub marketplace (submission pending). |
+| **Grok** (xAI Build CLI) | `grok plugin install shubham-chinchalkar/digital-marketing-pro` — or `grok plugin marketplace add shubham-chinchalkar/digital-marketing-pro` then `grok plugin install digital-marketing-pro` (append `--trust` to skip the install confirmation) | `.grok-plugin/plugin.json` + `.grok-plugin/marketplace.json` ([Grok Build](https://docs.x.ai/build/features/skills-plugins-marketplaces) also reads the Claude Code manifests for compatibility; the native pair is the first-class lane) | Full skills support |
 
 **Why this works:** Agent Skills became an open standard in December 2025 (donated to the Agentic AI Foundation; adopted by **41+ agent products** by June 2026 — see ["Works on 40+ agent harnesses"](#works-on-40-agent-harnesses-via-the-agent-skills-open-standard) below). All 164 SKILL.md files in DM Pro are platform-portable as written. The sibling manifests are thin platform-specific wrappers around the same `skills/` directory — no skill duplication, no maintenance fork. The pattern is borrowed from Google's reference repo `gemini-cli-extensions/data-agent-kit-starter-pack`.
 
@@ -390,7 +390,7 @@ Beyond the 9 surfaces above where we ship a native manifest, DMP's 164 SKILL.md 
 
 ```bash
 # 1. Clone the repository
-git clone --depth=1 https://github.com/Schinchu/digital-marketing-pro.git
+git clone --depth=1 https://github.com/shubham-chinchalkar/digital-marketing-pro.git
 # 2. Copy the folders inside ./digital-marketing-pro/skills/ into your tool's skills folder (see the table above)
 # 3. Try: "Run a competitor analysis on stripe.com"
 # Your agent should pick the competitor-analysis skill.
@@ -398,7 +398,7 @@ git clone --depth=1 https://github.com/Schinchu/digital-marketing-pro.git
 
 **Why we don't ship per-platform manifests for these:** the Agent Skills standard says agents discover by walking a directory tree for `SKILL.md` files — no manifest required. Shipping 35 extra wrapper manifests would create maintenance overhead with zero added value.
 
-If you run into a platform-specific install snag, file a [GitHub issue](https://github.com/Schinchu/digital-marketing-pro/issues) — we'll add platform-specific docs as users report patterns.
+If you run into a platform-specific install snag, file a [GitHub issue](https://github.com/shubham-chinchalkar/digital-marketing-pro/issues) — we'll add platform-specific docs as users report patterns.
 
 ---
 
@@ -767,7 +767,7 @@ No — the plugin uses a shared model curator (`scripts/resolve_model.py`) that 
 No — independent open-source plugin, AGPL-3.0-licensed. Runs on Claude Code + Cowork.
 
 **Q: I found a compliance rule that looks out of date.**
-[File an issue](https://github.com/Schinchu/digital-marketing-pro/issues) with the citation. Privacy and AI law change quarterly — DM Pro is actively maintained against the May 2026 reality but enforcement actions and amendments keep coming.
+[File an issue](https://github.com/shubham-chinchalkar/digital-marketing-pro/issues) with the citation. Privacy and AI law change quarterly — DM Pro is actively maintained against the May 2026 reality but enforcement actions and amendments keep coming.
 
 ---
 
@@ -802,7 +802,7 @@ These platforms read SKILL.md by description match — invoke via natural langua
 Codex enforces `[a-z0-9-]+` on skill names. All 164 DMP skill names pass this regex (verified in the test suite). If you see this error, it's likely a personal skill you added — rename it to lowercase + hyphens only.
 
 **"Cursor `/add-plugin` returns 'plugin not found'"**
-Use the full Git URL form: `/add-plugin digital-marketing-pro@https://github.com/Schinchu/digital-marketing-pro`. Cursor's marketplace integration is fastest, but the Git URL form always works.
+Use the full Git URL form: `/add-plugin digital-marketing-pro@https://github.com/shubham-chinchalkar/digital-marketing-pro`. Cursor's marketplace integration is fastest, but the Git URL form always works.
 
 ### Hermes Agent
 
@@ -815,7 +815,7 @@ Check Hermes version: this plugin targets **v0.15.2+**. Run `hermes --version`. 
 ### OpenClaw
 
 **"OpenClaw can't find the plugin manifest"**
-Use the `git:` install scheme: `openclaw plugins install git:github.com/Schinchu/digital-marketing-pro`. If you used another scheme and it failed, the fallback is: `cd ~/.openclaw/plugins && git clone https://github.com/Schinchu/digital-marketing-pro && openclaw plugins enable digital-marketing-pro`.
+Use the `git:` install scheme: `openclaw plugins install git:github.com/shubham-chinchalkar/digital-marketing-pro`. If you used another scheme and it failed, the fallback is: `cd ~/.openclaw/plugins && git clone https://github.com/shubham-chinchalkar/digital-marketing-pro && openclaw plugins enable digital-marketing-pro`.
 
 **"OpenClaw uses Claude bundle but loses some features"**
 OpenClaw auto-detects our `.claude-plugin/plugin.json` as a Claude-compatible bundle, but the native `openclaw.plugin.json` gives first-class discoverability. Both load the same 164 skills from `./skills`. Verify with `openclaw plugins inspect digital-marketing-pro --runtime --json`.
@@ -823,7 +823,7 @@ OpenClaw auto-detects our `.claude-plugin/plugin.json` as a Claude-compatible bu
 ### Grok (xAI Build CLI)
 
 **"`grok plugin install` can't find the plugin"**
-Use the direct repo form: `grok plugin install Schinchu/digital-marketing-pro` — the native `.grok-plugin/` manifest pair ships in-repo, so no separate marketplace is needed. Alternatively add the marketplace first: `grok plugin marketplace add Schinchu/digital-marketing-pro` then `grok plugin install digital-marketing-pro`. Append `--trust` to skip the install confirmation. Grok also reads the Claude Code manifests for compatibility, so even a pre-3.31.0 clone loads — the native pair is what gives first-class discoverability.
+Use the direct repo form: `grok plugin install shubham-chinchalkar/digital-marketing-pro` — the native `.grok-plugin/` manifest pair ships in-repo, so no separate marketplace is needed. Alternatively add the marketplace first: `grok plugin marketplace add shubham-chinchalkar/digital-marketing-pro` then `grok plugin install digital-marketing-pro`. Append `--trust` to skip the install confirmation. Grok also reads the Claude Code manifests for compatibility, so even a pre-3.31.0 clone loads — the native pair is what gives first-class discoverability.
 
 ### General (any platform)
 
@@ -836,7 +836,7 @@ That action needs an MCP connector configured. Run `python scripts/connector-sta
 **"Where do my brand files actually go?"**
 Run `/digital-marketing-pro:output-folder` — it prints the active output directory and (on local Claude Code) opens it in your OS file manager. Default: `~/.claude-marketing/brands/<brand-slug>/` for working state + `~/Documents/DigitalMarketingPro/<brand>/` for finished deliverables. Both configurable via `output-folder`.
 
-**Still stuck?** [Open an issue](https://github.com/Schinchu/digital-marketing-pro/issues) with the exact error message + platform name + version. We respond within a few days.
+**Still stuck?** [Open an issue](https://github.com/shubham-chinchalkar/digital-marketing-pro/issues) with the exact error message + platform name + version. We respond within a few days.
 
 ---
 
@@ -846,7 +846,7 @@ Run `/digital-marketing-pro:output-folder` — it prints the active output direc
 >
 > The plugin IS installed (your DM Pro skills work); only the management command is unavailable. Fix:
 >
-> 1. **In the chat UI** — click the **Plugins** button at the bottom of the chat → **Manage plugins** → find Digital Marketing Pro → look for Update / Refresh / Remove. If no Update button, **Remove** then **Add plugin** → re-install from `Schinchu/digital-marketing-pro`. The re-pull fetches the latest version.
+> 1. **In the chat UI** — click the **Plugins** button at the bottom of the chat → **Manage plugins** → find Digital Marketing Pro → look for Update / Refresh / Remove. If no Update button, **Remove** then **Add plugin** → re-install from `shubham-chinchalkar/digital-marketing-pro`. The re-pull fetches the latest version.
 > 2. **For slash-command management** — switch to Claude Code (CLI or IDE) or Cowork. The plugin runs identically across every Anthropic surface; you're choosing where to type management commands.
 >
 > Once you're in Claude Code or Cowork, the rest of this section applies.
@@ -870,21 +870,21 @@ If a version stays the same but content changed (fast-iteration debugging): dele
 
 ## Credits
 
-Digital Marketing Pro is an AGPL-3.0-licensed open-source project. This repository is maintained by [@Schinchu](https://github.com/Schinchu) and is based on the original AGPL-3.0-licensed work of Indranil Banerjee; the original copyright notice is kept in [LICENSE](LICENSE).
+Digital Marketing Pro is an AGPL-3.0-licensed open-source project. This repository is maintained by [@shubham-chinchalkar](https://github.com/shubham-chinchalkar) and is based on the original AGPL-3.0-licensed work of Indranil Banerjee; the original copyright notice is kept in [LICENSE](LICENSE).
 
 **Why this plugin exists:** Most AI marketing tools generate isolated outputs that don't compose. The 12-Part Strategy Flow encodes the canonical sequence a real engagement actually needs: Stone-vs-Opinion intake, Four Core Documents, Client Validation, Two-Views Model, Decision Matrix, Growth Plan + Yearly Planner, channel fan-out, execution artefacts, creative briefs, continuous improvement loops.
 
-- 💬 **Discussions:** [GitHub Discussions](https://github.com/Schinchu/digital-marketing-pro/discussions)
-- 🐛 **Bug reports:** [GitHub Issues](https://github.com/Schinchu/digital-marketing-pro/issues)
-- 🔎 **Companion project:** [agent-readiness-audit](https://github.com/Schinchu/agent-readiness-audit), the standalone AI-crawler and agent-readiness audit that also ships here as `scripts/agent-readiness-audit.py`
+- 💬 **Discussions:** [GitHub Discussions](https://github.com/shubham-chinchalkar/digital-marketing-pro/discussions)
+- 🐛 **Bug reports:** [GitHub Issues](https://github.com/shubham-chinchalkar/digital-marketing-pro/issues)
+- 🔎 **Companion project:** [agent-readiness-audit](https://github.com/shubham-chinchalkar/agent-readiness-audit), the standalone AI-crawler and agent-readiness audit that also ships here as `scripts/agent-readiness-audit.py`
 
-If it saves your team time, [⭐ star the repo](https://github.com/Schinchu/digital-marketing-pro/stargazers).
+If it saves your team time, [⭐ star the repo](https://github.com/shubham-chinchalkar/digital-marketing-pro/stargazers).
 
 ---
 
 ## Contributing
 
-PRs welcome — especially on compliance rules (privacy and AI law change fast), industry profiles, and channel-specific updates. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow, [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist, and [TESTING-GUIDE.md](TESTING-GUIDE.md) for per-phase test checklists. All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: please use [Private Security Advisories](https://github.com/Schinchu/digital-marketing-pro/security/advisories/new) per [SECURITY.md](SECURITY.md) — do not file public issues for vulnerabilities.
+PRs welcome — especially on compliance rules (privacy and AI law change fast), industry profiles, and channel-specific updates. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow, [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist, and [TESTING-GUIDE.md](TESTING-GUIDE.md) for per-phase test checklists. All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: please use [Private Security Advisories](https://github.com/shubham-chinchalkar/digital-marketing-pro/security/advisories/new) per [SECURITY.md](SECURITY.md) — do not file public issues for vulnerabilities.
 
 ---
 

@@ -642,4 +642,4 @@ The methodology is defined across 23 reference documents in `skills/context-engi
 
 ---
 
-*Digital Marketing Pro v3.0 — The 12-Part Engagement Methodology. Maintained at [Schinchu/digital-marketing-pro](https://github.com/Schinchu/digital-marketing-pro). Issues and contributions welcome.*
+*Digital Marketing Pro v3.0 — The 12-Part Engagement Methodology. Maintained at [shubham-chinchalkar/digital-marketing-pro](https://github.com/shubham-chinchalkar/digital-marketing-pro). Issues and contributions welcome.*

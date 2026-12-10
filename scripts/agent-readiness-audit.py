@@ -94,7 +94,7 @@ except Exception:
 
 TOOL_VERSION = "1.0"
 CHECKED = "2026-10-04"
-USER_AGENT = "DMP-agent-readiness-audit/1.0 (+https://github.com/Schinchu/digital-marketing-pro)"
+USER_AGENT = "DMP-agent-readiness-audit/1.0 (+https://github.com/shubham-chinchalkar/digital-marketing-pro)"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # AI crawler tokens — names verified on each vendor's page, 2026-10-04.

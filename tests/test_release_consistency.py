@@ -78,7 +78,7 @@ class TestVersionConsistency(unittest.TestCase):
                          f".grok-plugin/marketplace.json v={entry['version']} "
                          f"!= canonical v={self.canonical}")
         self.assertEqual(entry["source"]["url"],
-                         "https://github.com/Schinchu/digital-marketing-pro.git",
+                         "https://github.com/shubham-chinchalkar/digital-marketing-pro.git",
                          "Grok marketplace source must point at this repo")
 
     def test_hermes_plugin_yaml_matches_canonical_version(self):
@@ -305,7 +305,7 @@ class TestInstallCommandCoverage(unittest.TestCase):
     def test_claude_code_one_command_install_present(self):
         # Claude Code 2.1.292+ installs and adds the marketplace in one command; the
         # two-step slash form above stays for older versions and in-session use.
-        one = "claude plugin install digital-marketing-pro --marketplace Schinchu/digital-marketing-pro"
+        one = "claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro"
         self.assertIn(one, self.text)
         head = self.text[: self.text.index("## How it works")]
         self.assertIn(one, head, "the top install block should lead with the one-command form")
@@ -327,16 +327,16 @@ class TestInstallCommandCoverage(unittest.TestCase):
         self.assertIn("agy plugin install", self.text)
 
     def test_hermes_install_command_present(self):
-        self.assertIn("hermes plugins install Schinchu/digital-marketing-pro", self.text)
+        self.assertIn("hermes plugins install shubham-chinchalkar/digital-marketing-pro", self.text)
 
     def test_openclaw_install_command_present(self):
         self.assertIn(
-            "openclaw plugins install git:github.com/Schinchu/digital-marketing-pro",
+            "openclaw plugins install git:github.com/shubham-chinchalkar/digital-marketing-pro",
             self.text
         )
 
     def test_grok_install_command_present(self):
-        self.assertIn("grok plugin install Schinchu/digital-marketing-pro", self.text)
+        self.assertIn("grok plugin install shubham-chinchalkar/digital-marketing-pro", self.text)
 
 
 class TestCriticalReadmeSections(unittest.TestCase):

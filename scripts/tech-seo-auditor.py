@@ -39,7 +39,7 @@ import _common  # noqa: E402
 
 ALL_CHECKS = {"status", "redirects", "meta", "headers", "security", "speed_hints"}
 MAX_REDIRECTS = 10
-USER_AGENT = "TechSEOAuditor/1.0 (+https://github.com/Schinchu/digital-marketing-pro)"
+USER_AGENT = "TechSEOAuditor/1.0 (+https://github.com/shubham-chinchalkar/digital-marketing-pro)"
 
 # Search-snippet length ranges in characters. A live page is audited against these, and
 # `--title` / `--description` measure a PROPOSED title or meta description against the same

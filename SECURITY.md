@@ -18,7 +18,7 @@ A test (`tests/test_brand_names_paths_encodings.py`) fails when the first row do
 
 ### How to report
 
-Use GitHub's [Private Security Advisory](https://github.com/Schinchu/digital-marketing-pro/security/advisories/new) feature to report privately. The maintainer will be notified directly and can collaborate with you on a fix before disclosure.
+Use GitHub's [Private Security Advisory](https://github.com/shubham-chinchalkar/digital-marketing-pro/security/advisories/new) feature to report privately. The maintainer will be notified directly and can collaborate with you on a fix before disclosure.
 
 If you cannot use Private Security Advisories, open a minimal public issue titled `[DMP Security]` asking for a private channel, without any vulnerability details.
 

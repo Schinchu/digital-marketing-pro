@@ -1,6 +1,6 @@
 """Model-registry reconciliation test.
 
-DMP's scripts/model_registry.json is the canonical superset of the Schinchu
+DMP's scripts/model_registry.json is the canonical superset of the shubham-chinchalkar
 Marketing Suite registry: it carries every entry ContentForge uses PLUS a small,
 documented set of marketing-suite-specific model families. This test enforces:
 

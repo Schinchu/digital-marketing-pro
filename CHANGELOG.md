@@ -11,11 +11,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This pr
 Review, fixes and hardening for this fork:
 
 - **`budget-optimizer.py` now maximises what it reports.** The allocation was proportional to ROAS, which is not the optimum of its own square-root diminishing-returns model (that optimum is proportional to revenue² / spend, with `--min-spend` handled by water-filling) and the greedy refinement its docstring promised did not exist. On the sample channels this lifts projected revenue from $33,660 to $34,271. The output adds `warnings` (a channel pushed past 3x its observed spend) and `model_note`; the "ROAS is below optimal" wording was wrong under diminishing returns and is replaced.
-- **`agent-readiness-audit.py`** fixes: no crash on a JSONL line that is not an object (exit 2), JSON-array feeds accepted, Atom `<link href>` and `<summary>` read, XML feeds with a DOCTYPE/ENTITY refused, `<img alt>` names a button, failed `--fetch` pages reported instead of hidden, fetched responses capped at 5 MB, robots.txt rules compiled once. Kept identical to the standalone Schinchu/agent-readiness-audit repository.
+- **`agent-readiness-audit.py`** fixes: no crash on a JSONL line that is not an object (exit 2), JSON-array feeds accepted, Atom `<link href>` and `<summary>` read, XML feeds with a DOCTYPE/ENTITY refused, `<img alt>` names a button, failed `--fetch` pages reported instead of hidden, fetched responses capped at 5 MB, robots.txt rules compiled once. Kept identical to the standalone shubham-chinchalkar/agent-readiness-audit repository.
 - **Model registry:** dropped `claude-opus-4-1-20250805`, retired 2026-08-05 and past the 120-day drop window (`test_model_registry_dates` was failing).
 - **Housekeeping:** 34 unused imports removed from `scripts/`.
 - **Demo:** `python demo/run_demo.py` runs four scripts offline (a broken vs fixed site audit, A/B sample size, budget pacing, budget optimisation).
-- **Links:** repository, issue, install and marketplace links point to Schinchu/digital-marketing-pro; the original author's website, sponsor, star-history and sibling-plugin links were removed, and a `.claude-plugin/marketplace.json` lets `/plugin marketplace add Schinchu/digital-marketing-pro` work.
+- **Links:** repository, issue, install and marketplace links point to shubham-chinchalkar/digital-marketing-pro; the original author's website, sponsor, star-history and sibling-plugin links were removed, and a `.claude-plugin/marketplace.json` lets `/plugin marketplace add shubham-chinchalkar/digital-marketing-pro` work.
 - **Hermes adapter:** every one of the 164 skill descriptions was handed to Hermes mangled (YAML-escaped quotes left as `\"`, last character dropped). The adapter now reads frontmatter properly (PyYAML when present, a stdlib reader otherwise; both agree on all 164 skills) and passes `description` and `frontmatter` to `register_skill`, falling back to the old two-argument call. Checked against the Hermes source, not by running Hermes. `tests/test_hermes_contract.py`.
 - Tests: `test_budget_optimizer_optimum.py`, `test_agent_readiness_regressions.py`, `test_demo.py`.
 
@@ -998,7 +998,7 @@ From the 2026-10-27 freshness review. Meta Marketing API v24.0, which DMP's requ
   - every agent a skill lists under "Agents Used" exists;
   - every agent is named somewhere.
 - The weekly dated-checks job now also runs `test_api_versions` (`tests/run_all.py --dated`).
-- One-command install for Claude Code 2.1.292 or newer: `claude plugin install digital-marketing-pro --marketplace Schinchu/digital-marketing-pro`. The two-step `/plugin marketplace add` plus `/plugin install` stays for older versions and in-session use.
+- One-command install for Claude Code 2.1.292 or newer: `claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro`. The two-step `/plugin marketplace add` plus `/plugin install` stays for older versions and in-session use.
 - `scripts/setup.py` prints a `PYTHON_WARNING` on stderr under Python 3.10, which reached end of life on 2026-10-01. DMP still runs on 3.10 and promises no date for a 3.11 floor: Claude's Cowork VM ran Python 3.10.12 when last checked, so the floor moves only once Cowork does.
 
 **Tests**
@@ -1591,7 +1591,7 @@ for precise, reproducible reports. Tests: 381 → 402.
 - New `.grok-plugin/plugin.json` (mirrors the Claude manifest + the
   `"skills": "./skills/"` pointer Grok's loader uses) and
   `.grok-plugin/marketplace.json` (single-plugin marketplace source), so
-  `grok plugin install Schinchu/digital-marketing-pro` works directly.
+  `grok plugin install shubham-chinchalkar/digital-marketing-pro` works directly.
   Grok also reads the Claude Code manifests for compatibility
   ([Grok Build docs](https://docs.x.ai/build/features/skills-plugins-marketplaces));
   the native pair is the first-class lane.
@@ -2554,13 +2554,13 @@ Research first, then build. Verified every claim against primary sources before 
 
 - **`plugin.yaml`** at repo root — Hermes-native manifest. Fields: `name`, `version`, `description`, `author`, `license`, `homepage`, `provides_tools: []`, `provides_hooks: []`, `requires_env: []`. Zero env vars required, zero global hooks (matches our policy on every other platform).
 - **`__init__.py`** at repo root — Python adapter exposing `register(ctx)` that Hermes calls at plugin load. The function walks our `skills/` directory, parses YAML frontmatter for `name` + `description`, and registers each of the 158 skills via `ctx.register_skill(name, path_to_SKILL_md)`. **Defensive coding throughout** — stdlib only, no third-party Python dependencies; if Hermes' API surface differs from the documented spec, the adapter logs and degrades gracefully rather than crashing (Hermes guarantees "crashes disable the plugin but don't crash Hermes" — we go further and never raise). Includes an `audit()` introspection function so a Hermes user can sanity-check the adapter before installing: `python __init__.py` prints the discovered skill count + first 5 skill names.
-- Install command: `hermes plugins install Schinchu/digital-marketing-pro`.
+- Install command: `hermes plugins install shubham-chinchalkar/digital-marketing-pro`.
 - Verified: registers all 158 skills against a mock Hermes context in the test suite.
 
 ### Added — Native OpenClaw manifest
 
 - **`openclaw.plugin.json`** at repo root — minimal-but-complete OpenClaw native manifest. Required fields: `id` (`digital-marketing-pro`) + `configSchema` (empty object with `additionalProperties: false`). Optional fields populated: `name`, `description`, `version`, `skills: ["./skills"]`. The `skills` field tells OpenClaw to walk our `./skills` directory for SKILL.md files — same directory every other platform uses.
-- Install command: `openclaw plugins install git:github.com/Schinchu/digital-marketing-pro`.
+- Install command: `openclaw plugins install git:github.com/shubham-chinchalkar/digital-marketing-pro`.
 - Backward-compatibility note: OpenClaw also auto-detects our existing `.claude-plugin/plugin.json` as a Claude-compatible bundle, so we'd work without `openclaw.plugin.json` — but shipping the native manifest enables ClawHub marketplace eligibility + first-class discoverability.
 
 ### Added — "Works on 40+ agent harnesses" README section
@@ -2726,7 +2726,7 @@ If on Cowork / claude.ai / Desktop: Plugins panel → Update.
 
 ### Why this release exists
 
-Closes [#4](https://github.com/Schinchu/digital-marketing-pro/issues/4) — community suggestion from @internet-dot to list DMP in the awesome-codex-plugins curated marketplace. The awesome-list's bundle structure requires `interface.composerIcon` + `assets/icon.svg` (or .png), neither of which DMP shipped previously. v3.10.1 adds both so the upstream PR to the awesome-list can reference real published assets.
+Closes [#4](https://github.com/shubham-chinchalkar/digital-marketing-pro/issues/4) — community suggestion from @internet-dot to list DMP in the awesome-codex-plugins curated marketplace. The awesome-list's bundle structure requires `interface.composerIcon` + `assets/icon.svg` (or .png), neither of which DMP shipped previously. v3.10.1 adds both so the upstream PR to the awesome-list can reference real published assets.
 
 ### How to update
 
@@ -3275,7 +3275,7 @@ Added: `marketing-automation`, `marketing-plugin`, `ai-marketing`, `ai-mode`, `a
 
 ### Added
 
-- **GitHub Copilot CLI compatibility — no new manifest needed.** Copilot CLI's plugin discovery explicitly checks `.claude-plugin/plugin.json` as one of its accepted manifest paths (alongside `.plugin/plugin.json`, `plugin.json`, and `.github/plugin/plugin.json`). DM Pro's existing Claude Code manifest is therefore directly readable by Copilot CLI. Install: `copilot plugin install Schinchu/digital-marketing-pro`. The MCP catalog (`.mcp.json`), hooks (`hooks/hooks.json`), and SKILL.md auto-discovery all work natively.
+- **GitHub Copilot CLI compatibility — no new manifest needed.** Copilot CLI's plugin discovery explicitly checks `.claude-plugin/plugin.json` as one of its accepted manifest paths (alongside `.plugin/plugin.json`, `plugin.json`, and `.github/plugin/plugin.json`). DM Pro's existing Claude Code manifest is therefore directly readable by Copilot CLI. Install: `copilot plugin install shubham-chinchalkar/digital-marketing-pro`. The MCP catalog (`.mcp.json`), hooks (`hooks/hooks.json`), and SKILL.md auto-discovery all work natively.
 - **`.antigravity/plugin.json`** — Experimental manifest for Google Antigravity 2.0 CLI (launched 19 May 2026 at Google I/O, replacing Gemini CLI). Mirrors the Gemini-CLI-extensions format that Antigravity's `agy plugin import gemini` converter accepts. Includes a `_status` field flagging the experimental nature. Will be updated against the v2-native plugin spec when Google publishes it.
 - **`docs/cross-platform-install.md` — expanded** to cover all 5 platforms with: install commands, what works natively per platform, the Antigravity caveat (spec not yet public — Gemini-extensions importer is the most reliable current path), `agy plugin import gemini` workflow, update commands per platform, and where to file platform-specific bugs.
 
@@ -3605,7 +3605,7 @@ The plugin manifest format that v3.0 inherited (and v3.1.1 / v3.2.0 carried forw
 
 #### Changes
 
-- **`repository` field**: converted from npm-shorthand object form (`{type: "git", url: "..."}`) to the string URL form Claude Code's plugin schema requires. New value: `"https://github.com/Schinchu/digital-marketing-pro.git"`.
+- **`repository` field**: converted from npm-shorthand object form (`{type: "git", url: "..."}`) to the string URL form Claude Code's plugin schema requires. New value: `"https://github.com/shubham-chinchalkar/digital-marketing-pro.git"`.
 - **`$schema` field removed**: Claude Code's plugin schema parser rejects this top-level key. Editor validation benefit isn't worth a broken install.
 
 Same fixes shipped same-day to ContentForge v3.9.2, SocialForge v1.5.2, and marketplace v2.8.0.

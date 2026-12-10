@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _connector_registry import VERIFIED_NPX_PACKAGES  # noqa: E402
 
 REGISTRY = "https://registry.npmjs.org/"
-USER_AGENT = "DigitalMarketingPro-npm-allowlist-check (+https://github.com/Schinchu/digital-marketing-pro)"
+USER_AGENT = "DigitalMarketingPro-npm-allowlist-check (+https://github.com/shubham-chinchalkar/digital-marketing-pro)"
 
 
 def fetch(package: str) -> tuple[int, dict | None]:

@@ -26,7 +26,7 @@ except ImportError:
 # write robots.txt rules for this token; rotating browser user-agents would
 # hide the scraper from exactly those rules.
 CRAWLER_NAME = "DigitalMarketingPro-CompetitorScraper"
-USER_AGENT = f"{CRAWLER_NAME}/1.0 (+https://github.com/Schinchu/digital-marketing-pro)"
+USER_AGENT = f"{CRAWLER_NAME}/1.0 (+https://github.com/shubham-chinchalkar/digital-marketing-pro)"
 
 SOCIAL_DOMAINS = {
     "facebook.com": "Facebook", "fb.com": "Facebook",

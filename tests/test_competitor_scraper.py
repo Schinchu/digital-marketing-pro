@@ -24,7 +24,7 @@ URL = "https://example.com/pricing"
 class TestHonestUserAgent(unittest.TestCase):
     def test_user_agent_names_the_scraper_and_the_project(self):
         self.assertIn(cs.CRAWLER_NAME, cs.USER_AGENT)
-        self.assertIn("github.com/Schinchu/digital-marketing-pro", cs.USER_AGENT)
+        self.assertIn("github.com/shubham-chinchalkar/digital-marketing-pro", cs.USER_AGENT)
 
     def test_no_browser_user_agent_is_sent(self):
         src = SCRIPT.read_text(encoding="utf-8")

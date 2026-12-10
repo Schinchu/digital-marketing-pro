@@ -1,43 +1,43 @@
 {
   "name": "schinchu-plugins",
   "owner": {
-    "name": "Schinchu",
-    "url": "https://github.com/Schinchu"
+    "name": "shubham-chinchalkar",
+    "url": "https://github.com/shubham-chinchalkar"
   },
   "plugins": [
     {
       "name": "digital-marketing-pro",
       "source": {
         "source": "github",
-        "repo": "Schinchu/digital-marketing-pro"
+        "repo": "shubham-chinchalkar/digital-marketing-pro"
       },
       "description": "Open-source AI marketing plugin: 164 skills, 24 agents, 12-Part Strategy Flow, EU AI Act Article 50 ready.",
       "version": "3.47.0",
       "category": "marketing",
-      "homepage": "https://github.com/Schinchu/digital-marketing-pro"
+      "homepage": "https://github.com/shubham-chinchalkar/digital-marketing-pro"
     },
     {
       "name": "contentforge",
       "source": {
         "source": "github",
-        "repo": "Schinchu/contentforge"
+        "repo": "shubham-chinchalkar/contentforge"
       },
       "description": "Open-source content lifecycle system — 22 skills, 13 agents, 10-gate pipeline, 43-pattern AI humanizer, run auditor, real .docx output, and a measure-audit-plan loop that compounds per brand.",
       "version": "4.8.0",
       "category": "marketing",
-      "homepage": "https://github.com/Schinchu/contentforge"
+      "homepage": "https://github.com/shubham-chinchalkar/contentforge"
     },
     {
       "name": "socialforge",
       "source": {
         "source": "github",
-        "repo": "Schinchu/socialforge"
+        "repo": "shubham-chinchalkar/socialforge"
       },
       "description": "Open-source social media engine — 21 skills, asset-first compositing, AI image+video, 9-platform copy adaptation. Runs on Claude Code, Codex, Cursor, Antigravity.",
       "version": "1.33.0",
       "category": "marketing",
-      "homepage": "https://github.com/Schinchu/socialforge"
+      "homepage": "https://github.com/shubham-chinchalkar/socialforge"
     }
   ],
-  "description": "Schinchu's marketing and content plugins for Claude Code: digital-marketing-pro, contentforge and socialforge."
+  "description": "shubham-chinchalkar's marketing and content plugins for Claude Code: digital-marketing-pro, contentforge and socialforge."
 }

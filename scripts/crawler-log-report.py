@@ -53,7 +53,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _common  # noqa: E402
 
 TABLE = Path(__file__).resolve().parent / "crawler_ranges.json"
-USER_AGENT = "DMP-crawler-log-report/1.0 (+https://github.com/Schinchu/digital-marketing-pro)"
+USER_AGENT = "DMP-crawler-log-report/1.0 (+https://github.com/shubham-chinchalkar/digital-marketing-pro)"
 MAX_LIST_BYTES = 4 * 1024 * 1024
 TIMEOUT = 20
 

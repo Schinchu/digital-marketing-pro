@@ -87,4 +87,4 @@ Digital Marketing Pro is a comprehensive open-source AI marketing plugin shippin
 
 ## Identity / authority
 
-Maintained at https://github.com/Schinchu/digital-marketing-pro. AGPL-3.0-licensed. No telemetry.
+Maintained at https://github.com/shubham-chinchalkar/digital-marketing-pro. AGPL-3.0-licensed. No telemetry.

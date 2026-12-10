@@ -32,8 +32,8 @@ Complete testing guide for the Digital Marketing Pro plugin, including the v3.0 
 
 | Method | URL |
 |--------|-----|
-| **Marketplace** | `https://github.com/Schinchu/digital-marketing-pro.git` |
-| **Direct URL** | `https://github.com/Schinchu/digital-marketing-pro.git` |
+| **Marketplace** | `https://github.com/shubham-chinchalkar/digital-marketing-pro.git` |
+| **Direct URL** | `https://github.com/shubham-chinchalkar/digital-marketing-pro.git` |
 
 ### Pre-Test Cleanup
 
@@ -61,7 +61,7 @@ mv ~/.claude-marketing ~/.claude-marketing.before-test
 
 **Steps:**
 1. In Claude Cowork, go to Settings > Plugins > Add Marketplace
-2. Enter URL: `https://github.com/Schinchu/digital-marketing-pro.git`
+2. Enter URL: `https://github.com/shubham-chinchalkar/digital-marketing-pro.git`
 3. Install `digital-marketing-pro`
 
 **Expected Results:**
@@ -81,7 +81,7 @@ mv ~/.claude-marketing ~/.claude-marketing.before-test
 
 **Steps:**
 1. Settings > Plugins > Add Plugin
-2. Enter URL: `https://github.com/Schinchu/digital-marketing-pro.git`
+2. Enter URL: `https://github.com/shubham-chinchalkar/digital-marketing-pro.git`
 
 **Expected:** Same results as marketplace installation
 

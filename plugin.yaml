@@ -9,7 +9,7 @@
 # Written for: Hermes Desktop v0.15.2 (June 2026 public preview); not re-tested on later Hermes releases
 #
 # Install for Hermes users:
-#   hermes plugins install Schinchu/digital-marketing-pro
+#   hermes plugins install shubham-chinchalkar/digital-marketing-pro
 #
 # Hermes will clone this repo into ~/.hermes/plugins/digital-marketing-pro/,
 # read this plugin.yaml, then call register(ctx) from __init__.py which walks
@@ -21,9 +21,9 @@ description: >-
   Open-source AI marketing plugin for agencies & in-house teams. 164 skills,
   24 specialist agents, 12-Part Strategy Flow, Cowork team-persistent, EU AI
   Act Article 50 ready. Now native on Hermes Agent.
-author: Schinchu
+author: shubham-chinchalkar
 license: AGPL-3.0-only
-homepage: https://github.com/Schinchu/digital-marketing-pro
+homepage: https://github.com/shubham-chinchalkar/digital-marketing-pro
 
 # We don't register any Hermes-side Python tools (we're a skills-only plugin).
 # Every skill directory under skills/ is auto-registered at register() time.

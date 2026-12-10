@@ -1,16 +1,16 @@
 {
-  "name": "@Schinchu/digital-marketing-pro",
+  "name": "@shubham-chinchalkar/digital-marketing-pro",
   "version": "3.47.0",
   "description": "Open-source AI marketing plugin — 164 skills, 24 agents, 12-Part Strategy Flow, EU AI Act ready. Native on Claude Code, Cowork, Codex, Cursor, Copilot CLI, Antigravity, Hermes Agent, OpenClaw.",
   "license": "AGPL-3.0-only",
-  "homepage": "https://github.com/Schinchu/digital-marketing-pro",
+  "homepage": "https://github.com/shubham-chinchalkar/digital-marketing-pro",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Schinchu/digital-marketing-pro.git"
+    "url": "https://github.com/shubham-chinchalkar/digital-marketing-pro.git"
   },
   "author": {
-    "name": "Schinchu",
-    "url": "https://github.com/Schinchu"
+    "name": "shubham-chinchalkar",
+    "url": "https://github.com/shubham-chinchalkar"
   },
   "keywords": [
     "claude-code",

@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # sync_model_registry.sh
 # ======================
-# Distributes the canonical Schinchu marketing-plugin suite model registry from this
+# Distributes the canonical shubham-chinchalkar marketing-plugin suite model registry from this
 # repo (Digital Marketing Pro) to the sibling plugin repos checked out next to it
 # (ContentForge, SocialForge, and CutForge's engine/template/tools/ folder, whose first
 # sync creates the copy).

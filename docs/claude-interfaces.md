@@ -124,10 +124,10 @@ If the plugin has been published to the [Claude plugin marketplace](https://clau
 **Method 3: Install via CLI (if you also have Claude Code)**
 
 ```
-claude plugin install digital-marketing-pro --marketplace Schinchu/digital-marketing-pro
+claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro
 ```
 
-That one command needs Claude Code 2.1.292 or newer; on older versions run `claude plugin marketplace add Schinchu/digital-marketing-pro` first, then `claude plugin install digital-marketing-pro@schinchu-plugins`.
+That one command needs Claude Code 2.1.292 or newer; on older versions run `claude plugin marketplace add shubham-chinchalkar/digital-marketing-pro` first, then `claude plugin install digital-marketing-pro@schinchu-plugins`.
 
 This installs the plugin for both Claude Code and Cowork on the same machine.
 

@@ -67,7 +67,7 @@ If the brand has not opted in, the call is a clean no-op (returns
 status: "no_op"). Skills should not surface no_op as an error — it is
 the user's choice not to opt into ambient learning capture.
 
-Maintainer: Schinchu (original work by Indranil Banerjee)
+Maintainer: shubham-chinchalkar (original work by Indranil Banerjee)
 Plugin: Digital Marketing Pro
 """
 
