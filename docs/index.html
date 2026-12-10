@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Marketing Pro: a marketing team inside Claude (beginner guide)</title>
+<meta name="description" content="A plain-language guide to Digital Marketing Pro: install it in five minutes, set up your brand, and run strategy, SEO, content, email and reporting from Claude. Free and open source.">
+<style>
+:root{--bg:#f6f8fb;--ink:#14213d;--mute:#56627a;--line:#dbe2ee;--card:#ffffff;--acc:#1f3864;--acc2:#2f5aa8;--tint:#e8eefb;--ok:#13795b;--okbg:#e3f5ee;--warn:#9a4b0d;--warnbg:#fdf0e1;--code:#0f1b34;--codeink:#dbe7ff;--r:12px;--shadow:0 1px 2px rgba(20,33,61,.06),0 6px 20px rgba(20,33,61,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1424;--ink:#e8edf8;--mute:#a3b0c8;--line:#26324d;--card:#141d33;--acc:#8fb4ff;--acc2:#a9c6ff;--tint:#1a2644;--ok:#5fd3ad;--okbg:#10291f;--warn:#f1b074;--warnbg:#2b2013;--code:#0a1020;--codeink:#cfe0ff;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc2)}
+code{overflow-wrap:anywhere}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:14px}
+.nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:11px;padding-bottom:11px}
+.nav b{margin-right:auto;color:var(--acc)}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.hero{padding:62px 0 34px}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:0 0 16px}
+.hero p{font-size:20px;max-width:680px;color:var(--mute);margin:0 0 24px}
+.btn{display:inline-block;border:0;background:var(--acc);color:#fff;font:600 16px system-ui,sans-serif;padding:12px 20px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+@media (prefers-color-scheme:dark){.btn{color:#0d1424}}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:30px;color:var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section h2{font-size:30px;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 24px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pad{padding:18px 20px}
+.pad h3{margin:0 0 6px;font-size:18px}
+.pad p{margin:0;color:var(--mute);font-size:15px}
+.note{border-left:4px solid var(--acc);background:var(--tint);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15.5px}
+.note.warn{border-color:var(--warn);background:var(--warnbg)}
+.note.ok{border-color:var(--ok);background:var(--okbg)}
+.cmd{display:flex;gap:10px;align-items:center;background:var(--code);color:var(--codeink);border-radius:10px;padding:10px 12px;margin:10px 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cmd code{flex:1;overflow-x:auto;white-space:pre;font:inherit}
+.cmd button{flex:none;border:1px solid #3b4c78;background:transparent;color:var(--codeink);border-radius:7px;font:600 12px system-ui,sans-serif;padding:5px 10px;cursor:pointer}
+.cmd button:hover{background:#1b2a50}
+.chooser{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.chooser button{font:600 15px system-ui,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;cursor:pointer}
+.chooser button[aria-pressed=true]{border-color:var(--acc);background:var(--tint);color:var(--acc)}
+.path{display:none}.path.show{display:block}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 24px}
+.progress i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.step{padding:22px 24px;margin-bottom:16px}
+.step header{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--acc);font:700 16px/34px system-ui,sans-serif;text-align:center}
+.step.done .num{background:var(--ok);color:#fff}
+.step h3{margin:0;font-size:21px}
+.step .sub{margin:2px 0 0;color:var(--mute);font-size:15px}
+.step .body{margin:14px 0 0 48px}
+@media(max-width:600px){.step .body{margin-left:0}}
+.step ol,.step ul{padding-left:22px;margin:8px 0}
+.step li{margin:6px 0}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.tools input[type=search],.tools select{font:15px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.tools input[type=search]{flex:1;min-width:220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chips button{font:600 13px system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:6px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed=true]{color:#0d1424}}
+.goal,.skill{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.goal h3,.skill h3{margin:0;font-size:16.5px}
+.goal p,.skill p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.say{font-size:14px;color:var(--ink);background:var(--tint);border-radius:8px;padding:6px 10px}
+.say i{color:var(--mute);font-style:normal;font-size:12px;display:block;text-transform:uppercase;letter-spacing:.06em}
+.mini{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}
+.mini code{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--acc);overflow-wrap:anywhere}
+.mini button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;font:600 12px system-ui,sans-serif;padding:5px 10px;cursor:pointer}
+.tier{display:inline-block;font:600 11px system-ui,sans-serif;border-radius:99px;padding:2px 9px;background:var(--tint);color:var(--acc)}
+.parts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:14px 0}
+.part{padding:12px 14px;font-size:14.5px}
+.part b{display:block;color:var(--acc)}
+.part.stop{border:2px solid var(--warn);background:var(--warnbg)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;counter-reset:f}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+.flow div{padding:14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14.5px;counter-increment:f}
+.flow div::before{content:counter(f);display:block;font:700 22px system-ui;color:var(--acc);margin-bottom:2px}
+.flow b{display:block;margin-bottom:2px}
+.flow div.yes{border-color:var(--warn);background:var(--warnbg)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:13px 0}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details p,details ul{margin:8px 0 14px}
+dl{margin:0}dt{font-weight:700;margin-top:14px;color:var(--acc)}dd{margin:3px 0 0;color:var(--mute)}
+.mock{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.mock .u{color:#9ec1ff}.mock .c{color:#b8f0d6}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn);border-radius:99px;padding:3px 10px}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);font-size:14.5px}
+.empty{padding:20px;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><b>Digital Marketing Pro</b>
+<a href="#what">What it is</a><a href="#install">Install</a><a href="#first">First 10 minutes</a><a href="#goals">What do you want to do?</a><a href="#library">All 164 skills</a><a href="#automation">Automation</a><a href="#safety">Safety</a><a href="#help">Help</a><a href="#about">About</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="tag">Free and open source</span>
+<h1>A marketing team that lives inside Claude.</h1>
+<p>Digital Marketing Pro gives Claude 164 ready-made marketing skills and 24 specialist roles. Describe what you need in plain words: a strategy, an SEO audit, a month of content, an email series, a report. No coding required.</p>
+<a class="btn" href="#install">Start in 5 minutes</a> <a class="btn ghost" href="#goals">See what you can ask</a>
+<div class="stats"><div><b>164</b>skills</div><div><b>24</b>specialist roles</div><div><b>12</b>part strategy method</div><div><b>You approve</b>every live send or spend</div></div>
+</div></header>
+
+<section id="what"><div class="wrap">
+<h2>What it is, in plain words</h2>
+<p class="lede">Think of a plugin as an add-on for Claude. This add-on teaches Claude how a full marketing department works, so you get consistent, structured results instead of a blank chat box.</p>
+<div class="grid">
+<div class="card pad"><h3>Skills</h3><p>One skill is one job with a written method, such as "audit my SEO" or "write an email sequence". Claude picks the right one from what you type, or you can call one by name.</p></div>
+<div class="card pad"><h3>Specialist roles</h3><p>Roles like strategist, SEO specialist, brand guardian and media buyer. Each one reads your brand brief first, so work stays on-brand.</p></div>
+<div class="card pad"><h3>A brand profile</h3><p>You tell it once who you are: voice, audience, competitors, rules. Every skill after that reads the same profile.</p></div>
+<div class="card pad"><h3>Optional tools</h3><p>Connect Google Ads, HubSpot, Klaviyo, Slack and more, only if you want to. Nothing is connected until you set it up yourself.</p></div>
+</div>
+<h3 style="margin-top:30px">Who it helps</h3>
+<table>
+<tr><th>If you are</th><th>Start with</th><th>You get</th></tr>
+<tr><td>In-house marketer</td><td>engagement, then content-engine and campaign-plan</td><td>One strategy document, then steady content and campaigns tied to it</td></tr>
+<tr><td>Agency or consultant</td><td>engagement for each client</td><td>The same depth on every client, with a portfolio view across brands</td></tr>
+<tr><td>Growth or product marketer</td><td>funnel-architect, analytics-insights, attribution-model, churn-risk</td><td>Journey design, measurement and retention work that lines up with strategy</td></tr>
+<tr><td>Compliance-minded team</td><td>check before publishing anything</td><td>Claims, brand voice and legal-style checks across 16 jurisdictions</td></tr>
+</table>
+<div class="note"><b>What it is not.</b> It is not an app you log in to, and it does not run on its own servers. It does not spend your ad budget or send email by itself. It is an independent open-source project, not an Anthropic product.</div>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Install it (about 5 minutes)</h2>
+<p class="lede">First pick where you use Claude. If you are not sure, choose the first one.</p>
+<div class="chooser" role="group" aria-label="Where do you use Claude?">
+<button data-path="cowork" aria-pressed="true">Claude Cowork (easiest, no terminal)</button>
+<button data-path="code" aria-pressed="false">Claude Code (terminal or editor)</button>
+<button data-path="other" aria-pressed="false">Cursor, Grok, OpenClaw or other</button>
+<button data-path="web" aria-pressed="false">Plain claude.ai chat</button>
+</div>
+
+<div class="path show" id="path-cowork">
+<div class="card pad">
+<h3>You need</h3><p>A Claude account on a paid plan (Pro, Max, Team or Enterprise), because Cowork needs one. Usage counts against your plan.</p>
+<ol>
+<li>Open Claude Cowork at <a href="https://claude.com/cowork" rel="noopener">claude.com/cowork</a> and sign in.</li>
+<li>Click your profile menu, then <b>Settings</b>, then <b>Plugins</b>, then <b>Add Marketplace</b>.</li>
+<li>Paste this and confirm:
+<div class="cmd"><code>shubham-chinchalkar/digital-marketing-pro</code><button>Copy</button></div></li>
+<li>Find <b>Digital Marketing Pro</b> in the list and click <b>Install</b>.</li>
+</ol>
+<div class="note ok">Teams: after installing, type <code>/digital-marketing-pro:cowork-setup</code> once. It saves brand profiles to your team's Google Drive so they are still there tomorrow, and everyone shares them.</div>
+</div></div>
+
+<div class="path" id="path-code">
+<div class="card pad">
+<h3>You need</h3><p>Claude Code, version 2.1.292 or newer, installed on Mac, Windows or Linux. Run this one line in your terminal:</p>
+<div class="cmd"><code>claude plugin install digital-marketing-pro --marketplace shubham-chinchalkar/digital-marketing-pro</code><button>Copy</button></div>
+<p>On an older Claude Code, or from inside a session, use these two lines instead:</p>
+<div class="cmd"><code>/plugin marketplace add shubham-chinchalkar/digital-marketing-pro</code><button>Copy</button></div>
+<div class="cmd"><code>/plugin install digital-marketing-pro@schinchu-plugins</code><button>Copy</button></div>
+<p>Then turn on auto-update so you get fixes: open <code>/plugin</code>, go to <b>Marketplaces</b>, find <code>schinchu-plugins</code> (the marketplace's name) and switch on <b>Enable auto-update</b>.</p>
+</div></div>
+
+<div class="path" id="path-other">
+<div class="card pad">
+<h3>Other tools</h3>
+<p>These tools read each skill by its description, so you ask in plain words instead of typing slash commands, for example "Run a competitor analysis on example.com".</p>
+<p><b>Cursor</b></p><div class="cmd"><code>/add-plugin digital-marketing-pro@https://github.com/shubham-chinchalkar/digital-marketing-pro</code><button>Copy</button></div>
+<p><b>Grok (xAI Build CLI)</b></p><div class="cmd"><code>grok plugin install shubham-chinchalkar/digital-marketing-pro</code><button>Copy</button></div>
+<p><b>OpenClaw</b></p><div class="cmd"><code>openclaw plugins install git:github.com/shubham-chinchalkar/digital-marketing-pro</code><button>Copy</button></div>
+<p>For Codex, Copilot CLI, Antigravity and Hermes Agent, follow the "Supported surfaces" section of the <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro#supported-surfaces-v3470">README</a>.</p>
+</div></div>
+
+<div class="path" id="path-web">
+<div class="card pad">
+<h3>Plain claude.ai chat is not the best fit</h3>
+<p>The browser chat only partly supports plugins and does not keep brand memory between sessions. It is fine for one-off questions. For real work, use <b>Claude Cowork</b> (no terminal needed) or <b>Claude Code</b>. Pick one of those above.</p>
+</div></div>
+<p style="margin-top:18px">Once installed, move on to <a href="#first">your first 10 minutes</a>.</p>
+</div></section>
+
+<section id="first"><div class="wrap">
+<h2>Your first 10 minutes</h2>
+<p class="lede">Follow these in order. Tick each one off and the page remembers your progress on this device.</p>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<div class="card step" data-step="1"><header><div class="num">1</div><div><h3>Check it installed</h3><p class="sub">Takes one minute</p></div></header>
+<div class="body"><p>In a Claude chat, type <code>/digital-marketing-pro:</code> and you should see a list of commands pop up. Or just ask: <i>"What can Digital Marketing Pro do?"</i></p>
+<div class="cmd"><code>/digital-marketing-pro:status</code><button>Copy</button></div>
+<p>Nothing showing? Type <code>/reload-plugins</code> in Claude Code, or start a fresh Cowork chat. See <a href="#help">Help</a> for more.</p>
+<label class="chk"><input type="checkbox" data-chk="1"> It works</label></div></div>
+
+<div class="card step" data-step="2"><header><div class="num">2</div><div><h3>Set up your brand</h3><p class="sub">Five minutes, once per brand</p></div></header>
+<div class="body"><p>This is the most important step, because every skill reads your brand profile. Ask in plain words or type the command. You can choose quick mode (5 questions) or full mode (17 questions).</p>
+<div class="cmd"><code>/digital-marketing-pro:brand-setup</code><button>Copy</button></div>
+<p>It asks about your voice, audience, channels, industry, the countries you sell in, competitors and goals. Answer the way you would explain your business to a new hire. Already have a brand guide? Run <code>/digital-marketing-pro:import-guidelines</code> to load it.</p>
+<p><span class="tag">Example, not a live chat</span></p>
+<div class="mock"><span class="u">You:</span> Let's set up a brand for ACME Corp
+<span class="c">Claude:</span> Happy to. Quick mode is 5 questions, full mode is 17. Which do you want?
+<span class="u">You:</span> Quick mode
+<span class="c">Claude:</span> What does ACME sell, and who buys it?</div>
+<label class="chk"><input type="checkbox" data-chk="2"> My brand is set up</label></div></div>
+
+<div class="card step" data-step="3"><header><div class="num">3</div><div><h3>Try one small task</h3><p class="sub">See the quality before the big run</p></div></header>
+<div class="body"><p>Type any of these in plain words:</p>
+<table>
+<tr><td><i>"build the Q3 campaign plan"</i></td><td>A multi-channel plan with objectives, budget, timeline and KPIs</td></tr>
+<tr><td><i>"why did our traffic drop"</i></td><td>An SEO audit ranked into a to-do plan</td></tr>
+<tr><td><i>"how do we stack up against X"</i></td><td>A comparison of 2 to 5 competitors</td></tr>
+<tr><td><i>"check this before we publish"</i></td><td>A scored check for made-up facts, brand voice and claims</td></tr>
+<tr><td><i>"how many visitors per variant"</i></td><td>An A/B test plan with sample size and stopping rules</td></tr>
+</table>
+<label class="chk"><input type="checkbox" data-chk="3"> I ran a first task</label></div></div>
+
+<div class="card step" data-step="4"><header><div class="num">4</div><div><h3>Run the full strategy (optional, about 60 minutes)</h3><p class="sub">Roughly 50 to 60 documents</p></div></header>
+<div class="body"><p>This is the flagship: a 12-part strategy for one brand. It uses a lot of Claude usage, so start it when you have time. If it is interrupted, <code>/digital-marketing-pro:resume</code> picks up from the last saved part.</p>
+<div class="cmd"><code>/digital-marketing-pro:engagement</code><button>Copy</button></div>
+<div class="flow" aria-label="The four phases">
+<div><b>Learn</b>Parts 1 to 2. Your facts, tagged by how sure you are, plus separate outside research.</div>
+<div><b>Analyse</b>Parts 3 to 4. Four core strategy documents, then competitor, customer and market analysis.</div>
+<div class="yes"><b>You decide</b>Part 5. The one stop: you accept, reject or edit each finding. Part 6 re-runs what changed.</div>
+<div><b>Plan and make</b>Parts 7 to 12. Growth plan and calendar, channel plans, ad and post copy, image briefs, then a quarterly improvement loop.</div>
+</div>
+<label class="chk"><input type="checkbox" data-chk="4"> I started or finished a strategy</label></div></div>
+
+<div class="card step" data-step="5"><header><div class="num">5</div><div><h3>Find your files</h3><p class="sub">Where did everything go?</p></div></header>
+<div class="body"><div class="cmd"><code>/digital-marketing-pro:output-folder</code><button>Copy</button></div>
+<p>Finished work is copied to a normal folder, <code>Documents/DigitalMarketingPro/&lt;brand&gt;/</code>. Working files and memory sit in <code>~/.claude-marketing/brands/&lt;brand&gt;/</code>. In Cowork, run <code>cowork-setup</code> so files persist.</p>
+<label class="chk"><input type="checkbox" data-chk="5"> I found my files</label></div></div>
+<p id="done" style="display:none" class="note ok"><b>You are set up.</b> From here, use the picker below whenever you are not sure what to ask.</p>
+</div></section>
+
+<section id="goals"><div class="wrap">
+<h2>What do you want to do?</h2>
+<p class="lede">Pick a goal, then either type the plain-words version or the command. Both work.</p>
+<div class="tools"><input type="search" id="goalSearch" placeholder="Search goals, for example email, SEO, report" aria-label="Search goals"></div>
+<div class="grid" id="goalGrid"></div>
+</div></section>
+
+<section id="library"><div class="wrap">
+<h2>Everything it can do</h2>
+<p class="lede">All 164 skills, searchable. Click Copy to get the command, then paste it into Claude. Each one also answers to plain words, shown under "Or say".</p>
+<div class="tools"><input type="search" id="skillSearch" placeholder="Search, for example churn, A/B test, schema" aria-label="Search skills"><span id="count" style="color:var(--mute);font-size:14px"></span></div>
+<div class="chips" id="cats" role="group" aria-label="Filter by topic"></div>
+<div class="grid" id="skillGrid"></div>
+<p style="color:var(--mute);font-size:14px;margin-top:14px">Labels: <span class="tier">Runs calculations</span> uses scripts for the maths, <span class="tier">Checks quality</span> goes through the quality checks, <span class="tier">Guides you</span> gives structured guidance. This list is a snapshot of version 3.47.0.</p>
+</div></section>
+
+<section id="automation"><div class="wrap">
+<h2>What is automated, and what is not</h2>
+<p class="lede">It automates the work, never your decisions.</p>
+<div class="grid">
+<div class="card pad"><h3>Automatic</h3><p>Each skill runs its own checks and scripts, saves progress after every part, and files results in your folder. In Claude Code, <code>competitor-sweep</code> researches many competitors at once and returns one summary with sources.</p></div>
+<div class="card pad"><h3>Autopilot (off by default)</h3><p>Watches campaign health and proposes fixes. It acts alone only on rules you pre-approve: limited in scope, capped per day, and for at most 30 days. Check it with <code>/digital-marketing-pro:autopilot-status</code>.</p></div>
+<div class="card pad"><h3>Scheduled reports</h3><p>You can set up five read-only jobs in Claude's scheduler: weekly SEO drift, competitor alerts, a monthly content-decay scan, a monthly AI-visibility snapshot and a weekly agent-readiness check. They report and never change anything. <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/blob/main/docs/ALWAYS-ON-RECIPES.md">Ready-made prompts are here.</a></p></div>
+<div class="card pad"><h3>Always needs your yes</h3><p>Sending email, publishing, spending money, updating your CRM and launching ads. A scheduled job cannot approve these, by design.</p></div>
+</div>
+<div class="note warn"><b>Heads up for scheduled jobs.</b> Cloud schedulers cannot see files on your laptop, so give a job its input files in the place it runs. Keep ad-account and CRM connectors out of scheduled jobs.</div>
+</div></section>
+
+<section id="safety"><div class="wrap">
+<h2>Safety, in four steps</h2>
+<p class="lede">When Claude is about to do something real, such as send an email or change an ad, this is what happens.</p>
+<div class="flow">
+<div><b>Prepare</b>It builds the exact request and a preview. Nothing is sent yet.</div>
+<div><b>You read</b>You read the preview in the chat.</div>
+<div class="yes"><b>You type yes</b>Only your typed yes counts. Nothing you read online can approve it.</div>
+<div><b>Fire once</b>It sends only if the request is identical and within 15 minutes. Then the approval is used up.</div>
+</div>
+<h3>What it will never do</h3>
+<ul>
+<li>Install software on its own. A missing package prints the exact install command for you to run.</li>
+<li>Send, publish or spend without your typed yes (or a standing rule you approved).</li>
+<li>Ask for an API key in the chat. Keys are read from environment variables on your computer.</li>
+<li>Connect a service you did not set up. No connector ships switched on.</li>
+<li>Remove or hide AI watermarks. AI involvement is disclosed, with provenance marks where the file type allows.</li>
+</ul>
+<h3>What it costs</h3>
+<p>The plugin is free. The model usage counts against your Claude plan (only people paying per token through an API key are billed per token). Tools you connect, such as ad or email platforms, are billed by those companies. A full strategy run is large, so a single small task is the cheaper way to try it.</p>
+<div class="note"><b>Keep your own safety net.</b> Do not put "always allow" on the live-write tools in your Claude settings, and do not use auto-approve modes with ad or CRM accounts connected. That way you are asked every time.</div>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2>Help and common questions</h2>
+<h3>Something is not working</h3>
+<details><summary>I installed it but no slash commands appear</summary><p>In Claude Code run <code>/reload-plugins</code>, or in Cowork start a fresh chat. If it still fails, your Claude Code may be too old: run <code>claude --version</code> and update it.</p></details>
+<details><summary>It says /plugin is not available</summary><p>You are in the ordinary Claude chat (browser or desktop app). The <code>/plugin</code> command only works in Claude Code and Cowork. Elsewhere, click the <b>Plugins</b> button at the bottom of the chat.</p></details>
+<details><summary>Claude answers in chat and does not use a skill</summary><p>Start the skill by name, for example <code>/digital-marketing-pro:seo-audit</code>. On a smaller context window, Claude Code may only see skill names; adding <code>"skillListingBudgetFraction": 0.05</code> to your Claude Code <code>settings.json</code> helps.</p></details>
+<details><summary>My brand profile disappeared in Cowork</summary><p>Cowork's files reset at the end of each session. Run <code>/digital-marketing-pro:cowork-setup</code> once; it stores brand data in your team Drive so it survives.</p></details>
+<details><summary>Slash commands do nothing in Cursor, Codex or Copilot</summary><p>Those tools do not use slash commands for plugins. Ask in plain words, for example "Run a competitor analysis on example.com".</p></details>
+<details><summary>Where are my files?</summary><p>Type <code>/digital-marketing-pro:output-folder</code>. It prints the folder and opens it on a local computer.</p></details>
+<details><summary>A command says an action needs setup (doctor shows "stub_unconfigured")</summary><p>That action needs a connector. Run <code>/digital-marketing-pro:doctor</code> to see which, then follow the setup guide it prints. Everything that does not need a connector keeps working.</p></details>
+
+<h3 style="margin-top:28px">Questions</h3>
+<details><summary>Do I need to code, or install Python?</summary><p>No. Everything marketing-related works with no Python. Python 3.10 or newer is optional: it adds extra scoring and checking scripts. You can try four offline demos with <code>python demo/run_demo.py</code>.</p></details>
+<details><summary>Can I do just one thing, like a campaign plan?</summary><p>Yes. Every skill runs on its own. The full 12-part strategy is the thorough route, not the only one.</p></details>
+<details><summary>Can I handle several brands?</summary><p>Yes. Each brand has its own folder. Switch with <code>/digital-marketing-pro:switch-brand</code>. Agencies can view all brands with <code>/digital-marketing-pro:agency-dashboard</code>.</p></details>
+<details><summary>Which Claude should I use?</summary><p>Claude Cowork for a visual, no-terminal setup with brand memory and document creation. Claude Code if you like a terminal and want the most connectors. The plain claude.ai chat is for one-off questions only.</p></details>
+<details><summary>Will it keep working when new AI models come out?</summary><p>Yes. It looks up current model names when it runs, so you do not need to update it just because a new model appears. <code>/digital-marketing-pro:doctor</code> tells you if its model list is getting old.</p></details>
+<details><summary>Is it an official Anthropic product?</summary><p>No. It is an independent open-source plugin that runs on Claude.</p></details>
+<details><summary>Something in the compliance rules looks out of date</summary><p>Privacy and AI law change often. Please <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/issues">open an issue</a> with the source so it can be fixed.</p></details>
+
+<h3 style="margin-top:28px">Plain-English glossary</h3>
+<dl>
+<dt>Plugin</dt><dd>An add-on that gives Claude new abilities.</dd>
+<dt>Skill</dt><dd>A written method for one job, such as an SEO audit.</dd>
+<dt>Specialist role (agent)</dt><dd>A focused helper, such as the SEO specialist or brand guardian, that skills hand work to.</dd>
+<dt>Brand profile</dt><dd>Your voice, audience, competitors, countries and goals, saved once and reused.</dd>
+<dt>Engagement</dt><dd>The full 12-part strategy run for one brand.</dd>
+<dt>Connector</dt><dd>A link to another tool, such as Google Ads or HubSpot. Optional and off until you set it up.</dd>
+<dt>AEO and GEO</dt><dd>Making your content easy for AI assistants and AI search to find, understand and cite.</dd>
+<dt>C2PA</dt><dd>A tamper-evident label attached to an image that records how it was made, including AI involvement.</dd>
+<dt>EU AI Act Article 50</dt><dd>A European rule that requires telling people when content is AI-generated or AI-edited.</dd>
+<dt>Autopilot</dt><dd>Optional monitoring that proposes campaign fixes and acts alone only within limits you approved.</dd>
+</dl>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>About, credit and licence</h2>
+<p>Digital Marketing Pro is open-source software created by <a href="https://github.com/indranilbanerjee">Indranil Banerjee</a>. This copy is adapted and maintained by Shubham Chinchalkar, who made changes to it. Both copyrights are in the licence file.</p>
+<p>It is released under the <b>GNU Affero General Public License v3.0 (AGPL-3.0)</b>. You are free to use, study, change and share it under that licence. If you share a modified version, or let others use it over a network, the licence requires you to share your source code too.</p>
+<p><a href="https://github.com/shubham-chinchalkar/digital-marketing-pro">Source code and issues</a> · <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/blob/main/LICENSE">Licence</a> · <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/blob/main/CHANGELOG.md">What changed</a></p>
+</div></section>
+
+<footer><div class="wrap">This guide describes version 3.47.0. Compliance and platform details change, so check the repository for the latest. This page works offline, collects nothing, and sends nothing anywhere.</div></footer>
+
+<noscript><div class="wrap"><p class="note warn">The search and checklist features need JavaScript. The rest of the guide still reads fine.</p></div></noscript>
+
+<script>
+var SKILLS=[{"name": "ab-test-plan", "tier": "E", "what": "Plan an A/B test by script: sample size per variant, days to run, stopping rules.", "say": "how many visitors per variant", "cat": "Analytics and reporting"}, {"name": "ad-creative", "tier": "M", "what": "Write ad copy variants to each platform's specs, policy-checked and in brand voice.", "say": "write ad copy for Meta", "cat": "Paid ads and budget"}, {"name": "add-integration", "tier": "G", "what": "Add a custom MCP integration: scaffold the server, write .mcp.json, test it.", "say": "add a new MCP server", "cat": "Setup, memory and tools"}, {"name": "aeo-audit", "tier": "E", "what": "Run a one-time AEO audit of six AI answer engines, scored per surface.", "say": "check our AI search visibility", "cat": "Search and AI visibility"}, {"name": "aeo-geo", "tier": "E", "what": "Plan AEO/GEO strategy to get cited by AI: content, entities, schema, 90-day plan.", "say": "how do we get cited by AI", "cat": "Search and AI visibility"}, {"name": "agency-dashboard", "tier": "E", "what": "Build the agency dashboard across all client brands: health, pacing, risk.", "say": "how are all our clients doing", "cat": "Analytics and reporting"}, {"name": "agent-readiness-audit", "tier": "E", "what": "Audit agent readiness by script: AI-crawler rules, product schema, no-JS HTML, feeds.", "say": "can AI agents use our site", "cat": "Search and AI visibility"}, {"name": "analytics-insights", "tier": "E", "what": "Design the analytics layer with script-backed benchmarks: KPI trees, report templates, MMM, cookieless.", "say": "define our KPIs", "cat": "Analytics and reporting"}, {"name": "anomaly-scan", "tier": "E", "what": "Scan connected platforms for anomalies against stored baselines, with likely causes.", "say": "why did our CPA spike", "cat": "Analytics and reporting"}, {"name": "attribution-model", "tier": "G", "what": "Design an attribution model and credit rules. Real path data → attribution-report.", "say": "set up multi-touch attribution", "cat": "Analytics and reporting"}, {"name": "attribution-report", "tier": "G", "what": "Run attribution on real conversion paths, comparing models.", "say": "which channels actually drive revenue", "cat": "Analytics and reporting"}, {"name": "audience-intelligence", "tier": "E", "what": "Research audiences: personas, JTBD maps, RFM segments. One persona doc → audience-profile.", "say": "run a JTBD analysis", "cat": "Research and competitors"}, {"name": "audience-profile", "tier": "G", "what": "Profile 2-4 buyer personas as narrative documents: drivers, objections, journey.", "say": "create a buyer persona", "cat": "Research and competitors"}, {"name": "autopilot-status", "tier": "E", "what": "Show autopilot status: health, auto-corrections, guardrails, escalations.", "say": "what did the autopilot change", "cat": "Brand and strategy"}, {"name": "backlink-gap", "tier": "E", "what": "Find backlink gap domains linking to competitors, not you, scored by script.", "say": "who links to our competitors but not us", "cat": "Search and AI visibility"}, {"name": "brand-setup", "tier": "E", "what": "Set up or update the brand profile every skill reads: voice, audience, compliance.", "say": "set up a new brand", "cat": "Brand and strategy"}, {"name": "budget-optimizer", "tier": "E", "what": "Optimize channel budget with diminishing-returns models. Pacing → budget-tracker.", "say": "is our channel split right", "cat": "Paid ads and budget"}, {"name": "budget-tracker", "tier": "E", "what": "Track ad budget pacing by script per platform: who runs hot, month-end forecast, what to shift.", "say": "are we overspending this month", "cat": "Paid ads and budget"}, {"name": "c2pa-metadata", "tier": "E", "what": "Embed C2PA provenance in AI-generated images, video or PDF by script.", "say": "add content credentials to this asset", "cat": "Content and creative"}, {"name": "campaign-audit", "tier": "E", "what": "Audit all campaigns running for a brand across channels, with 4-tier triage.", "say": "we just inherited this account", "cat": "Paid ads and budget"}, {"name": "campaign-orchestrator", "tier": "E", "what": "Orchestrate a campaign lifecycle: briefs, budget models, UTMs, post-mortems.", "say": "set up UTM naming conventions", "cat": "Brand and strategy"}, {"name": "campaign-plan", "tier": "M", "what": "Write a multi-channel campaign plan: objectives, channel mix, budget, timeline, KPIs.", "say": "build the Q3 campaign plan", "cat": "Brand and strategy"}, {"name": "campaign-status", "tier": "E", "what": "Show status of every tracked campaign: health, spend, executions, pending approvals.", "say": "what campaigns are running right now", "cat": "Brand and strategy"}, {"name": "case-study-plan", "tier": "G", "what": "Plan a case study: narrative, interview questions, formats.", "say": "turn this client win into a case study", "cat": "Content and creative"}, {"name": "check", "tier": "E", "what": "Run the scored pre-publish gate via eval-runner.py: claims, brand voice, compliance, AI tells.", "say": "check this before we publish", "cat": "Checks and compliance"}, {"name": "churn-risk", "tier": "E", "what": "Score churn risk per segment by script, with tiered retention playbooks.", "say": "which customers are about to churn", "cat": "Email and CRM"}, {"name": "client-onboarding", "tier": "G", "what": "Build a client onboarding pack: kickoff agenda, discovery questions, 30-60-90.", "say": "we just signed a new client", "cat": "Brand and strategy"}, {"name": "client-proposal", "tier": "M", "what": "Draft a client proposal or RFP response: scope, deliverables, KPIs, pricing tiers.", "say": "respond to this RFP", "cat": "Brand and strategy"}, {"name": "client-report", "tier": "E", "what": "Write a white-labeled report for one client from tracked data. All clients → agency-dashboard.", "say": "prepare the monthly client report", "cat": "Analytics and reporting"}, {"name": "client-validation-document", "tier": "E", "what": "Produce the Part 5 client validation document: evidence-cited findings for client decisions.", "say": "prepare v1 findings for client review", "cat": "Checks and compliance"}, {"name": "cohort-analysis", "tier": "E", "what": "Run cohort analysis: retention matrix and LTV by cohort. Churn scoring → churn-risk.", "say": "build a retention matrix", "cat": "Analytics and reporting"}, {"name": "competitor-alerts", "tier": "G", "what": "Configure competitor alerts: change thresholds per competitor, urgency routing, digests.", "say": "set up competitor alerts", "cat": "Research and competitors"}, {"name": "competitor-analysis", "tier": "G", "what": "Analyze 2-5 competitors once: positioning, content, SEO, ads, pricing. Ongoing → competitor-monitor.", "say": "how do we stack up against X", "cat": "Research and competitors"}, {"name": "competitor-monitor", "tier": "E", "what": "Monitor competitors over time: baseline sites, pricing and ads by script, flag changes.", "say": "track our competitors over time", "cat": "Research and competitors"}, {"name": "competitor-pages", "tier": "M", "what": "Build competitor comparison pages: X-vs-Y, alternatives and roundups, with schema.", "say": "create a vs page", "cat": "Research and competitors"}, {"name": "connect", "tier": "E", "what": "Connect a known MCP integration: check the registry and status, return exact setup steps.", "say": "connect Google Ads", "cat": "Setup, memory and tools"}, {"name": "content-brief", "tier": "E", "what": "Write an executable content brief: keyword map, outline, intent, SEO checklist.", "say": "write a brief for this topic", "cat": "Content and creative"}, {"name": "content-calendar", "tier": "G", "what": "Build a content calendar: topics by platform and date, pillar and funnel tags.", "say": "plan next month's content", "cat": "Content and creative"}, {"name": "content-decay-scan", "tier": "E", "what": "Scan content for decay by script and rank refreshes by recoverable traffic.", "say": "which content is losing traffic", "cat": "Search and AI visibility"}, {"name": "content-engine", "tier": "E", "what": "Draft content in brand voice through a gated pipeline: blogs, ads, emails. Brief only → content-brief.", "say": "write a blog post about X", "cat": "Content and creative"}, {"name": "content-repurpose", "tier": "E", "what": "Repurpose one piece (webinar, blog, podcast) into posts, threads and emails, with a calendar.", "say": "repurpose this blog post", "cat": "Content and creative"}, {"name": "context-engine", "tier": "E", "what": "Load shared marketing context: brand profile, benchmarks, compliance rules, specs.", "say": "load my brand context", "cat": "Brand and strategy"}, {"name": "continuous-improvement-loop", "tier": "E", "what": "Run the Part 12 continuous improvement loop into a quarterly brief for leadership.", "say": "produce the quarterly improvement brief", "cat": "Brand and strategy"}, {"name": "counter-narrative", "tier": "E", "what": "Build a counter-narrative playbook for a competitor's rebrand, category claim or attack.", "say": "respond to their attack campaign", "cat": "PR and reputation"}, {"name": "cowork-setup", "tier": "E", "what": "Set up DMP for team use in Cowork: sandbox check, Drive folders, saved routing.", "say": "set up DMP for my team in Cowork", "cat": "Setup, memory and tools"}, {"name": "creative-health", "tier": "E", "what": "Score ad creative fatigue against baseline, predict days left, brief refreshes.", "say": "are our ads fatiguing", "cat": "Paid ads and budget"}, {"name": "creative-testing-framework", "tier": "E", "what": "Plan a creative testing roadmap with script-computed sample sizes. Fatigue → creative-health.", "say": "build a creative testing roadmap", "cat": "Paid ads and budget"}, {"name": "credential-switch", "tier": "E", "what": "Switch the active credential profile to another client, validating keys first, approval-gated.", "say": "activate Acme's API keys", "cat": "Setup, memory and tools"}, {"name": "crisis-response", "tier": "M", "what": "Respond to a breaking PR crisis: severity, holding statement, stakeholder messages, timeline.", "say": "draft a holding statement fast", "cat": "PR and reputation"}, {"name": "crm-sync", "tier": "E", "what": "Sync contacts and deals with a connected CRM, deduped, approval-gated.", "say": "sync deals to Salesforce", "cat": "Email and CRM"}, {"name": "cro", "tier": "E", "what": "Plan CRO for pages, forms and checkout with ICE-ranked fixes. One page → landing-page-audit.", "say": "reduce cart abandonment", "cat": "Analytics and reporting"}, {"name": "dark-funnel", "tier": "G", "what": "Map the dark funnel attribution misses: communities, AI citations, podcasts, word of mouth.", "say": "map our dark funnel", "cat": "Analytics and reporting"}, {"name": "data-export", "tier": "E", "what": "Export marketing data to a warehouse or Sheets, PII-redacted, approval-gated.", "say": "export contacts to a sheet", "cat": "Setup, memory and tools"}, {"name": "data-import", "tier": "E", "what": "Import CSV or Sheets data into a CRM or ESP with mapping and dedup, approval-gated.", "say": "dry-run this import first", "cat": "Setup, memory and tools"}, {"name": "digital-pr", "tier": "E", "what": "Plan digital PR: media lists, thought leadership, E-E-A-T authority. One pitch → pr-pitch.", "say": "how do we build E-E-A-T authority", "cat": "PR and reputation"}, {"name": "email-sequence", "tier": "M", "what": "Design an ESP-ready email sequence: subjects, copy, timing, branching, deliverability.", "say": "build a welcome sequence", "cat": "Email and CRM"}, {"name": "emerging-channels", "tier": "E", "what": "Evaluate emerging channels such as voice or social commerce with pilot plans.", "say": "should we open a TikTok Shop", "cat": "Research and competitors"}, {"name": "engagement-workflow", "tier": "E", "what": "Run the 12-Part engagement workflow from intake to growth plan, checkpointed.", "say": "start a new engagement", "cat": "Brand and strategy"}, {"name": "entity-audit", "tier": "E", "what": "Audit brand entity facts AI engines trust: Wikidata, Knowledge Panel.", "say": "is our Knowledge Panel accurate", "cat": "Search and AI visibility"}, {"name": "eval-config", "tier": "E", "what": "Tune eval thresholds: dimension minimums, weights, auto-reject floors.", "say": "raise the hallucination threshold", "cat": "Setup, memory and tools"}, {"name": "eval-content", "tier": "E", "what": "Score one piece via eval-runner on six dimensions with a fix list. Many pieces → eval-suite.", "say": "score this draft before it ships", "cat": "Checks and compliance"}, {"name": "eval-suite", "tier": "E", "what": "Evaluate several pieces at once by script (emails, posts, a library), ranked weakest first.", "say": "score our whole content library", "cat": "Setup, memory and tools"}, {"name": "exec-summary", "tier": "E", "what": "Write an executive summary from tracked marketing results for CEO, CFO or board.", "say": "summarize this quarter for the CEO", "cat": "Brand and strategy"}, {"name": "executive-dashboard", "tier": "G", "what": "Design an executive dashboard spec: north-star metrics, charts, alert thresholds.", "say": "design a CMO dashboard", "cat": "Analytics and reporting"}, {"name": "focus-group", "tier": "E", "what": "Run a simulated focus group of CRM-grounded personas reacting to messaging or pricing.", "say": "run a focus group on this message", "cat": "Research and competitors"}, {"name": "four-core-documents", "tier": "M", "what": "Produce the Part 3 Four Core Documents: business, segmentation, positioning, DMFlow.", "say": "produce the four core documents", "cat": "Brand and strategy"}, {"name": "funnel-architect", "tier": "E", "what": "Design a funnel for the business model: stages, KPIs, journey. Existing data → funnel-audit.", "say": "design a funnel for our SaaS", "cat": "Email and CRM"}, {"name": "funnel-audit", "tier": "E", "what": "Find funnel drop-offs from stage numbers you give or connected data, benchmarked, ranked by revenue.", "say": "where are we losing people", "cat": "Email and CRM"}, {"name": "geo-monitor", "tier": "E", "what": "Monitor GEO visibility over time across six AI answer engines, with a 0-100 trend.", "say": "is ChatGPT mentioning us", "cat": "Search and AI visibility"}, {"name": "goal-filter", "tier": "G", "what": "Lock one primary goal per brand and judge ideas or drafts against it.", "say": "does this fit our goal", "cat": "Brand and strategy"}, {"name": "growth-engineering", "tier": "E", "what": "Engineer growth systems: PLG motions, referrals, viral and retention loops.", "say": "design a referral program", "cat": "Brand and strategy"}, {"name": "growth-plan", "tier": "G", "what": "Produce the Part 8 Growth Plan: one strategy with scenario forecasts and a 30/60/90.", "say": "write the strategy document for the client", "cat": "Brand and strategy"}, {"name": "gsc-ai-performance", "tier": "E", "what": "Read the GSC AI Performance report by script: AI Overviews and AI Mode impressions.", "say": "read the new GSC AI report", "cat": "Search and AI visibility"}, {"name": "help", "tier": "E", "what": "Show help with live plugin counts: getting started, which skill fits a goal, fixes.", "say": "what can this plugin do", "cat": "Setup, memory and tools"}, {"name": "hreflang-check", "tier": "G", "what": "Check hreflang (alternate-language) links: codes, return links, x-default, with fixes.", "say": "check our hreflang tags", "cat": "Search and AI visibility"}, {"name": "image-seo-audit", "tier": "G", "what": "Audit image SEO on a page: alt text, weight, formats, srcset, lazy loading, CLS.", "say": "audit our image SEO", "cat": "Search and AI visibility"}, {"name": "import-guidelines", "tier": "E", "what": "Import brand guidelines into enforceable rules: voice, banned words, styles.", "say": "here's our brand voice guide", "cat": "Brand and strategy"}, {"name": "import-sop", "tier": "E", "what": "Import agency procedures as role-assigned SOP steps with approval gates.", "say": "import our launch checklist", "cat": "Setup, memory and tools"}, {"name": "import-template", "tier": "E", "what": "Import a deliverable template as a reusable placeholder template per brand.", "say": "use this proposal structure", "cat": "Setup, memory and tools"}, {"name": "influencer-brief", "tier": "G", "what": "Write an influencer campaign brief: creator criteria, pay, approvals, disclosure.", "say": "write a brief for our influencer campaign", "cat": "Social and influencers"}, {"name": "influencer-creator", "tier": "E", "what": "Plan influencer marketing: creator vetting, disclosure audits, contracts, UGC.", "say": "find influencers for our launch", "cat": "Social and influencers"}, {"name": "integrations", "tier": "E", "what": "Show integrations status: connected and available connectors, what each unlocks.", "say": "which connectors do I have", "cat": "Setup, memory and tools"}, {"name": "intelligence-report", "tier": "E", "what": "Report on the brand intelligence base: confident learnings, patterns, playbooks, gaps.", "say": "what have we learned across campaigns", "cat": "Research and competitors"}, {"name": "journey-design", "tier": "E", "what": "Design cross-channel journeys as state machines, simulation-tested before build.", "say": "map the onboarding journey", "cat": "Email and CRM"}, {"name": "keyword-cluster", "tier": "E", "what": "Cluster keywords or queries into topic hubs and spoke pages by SERP overlap.", "say": "cluster these keywords", "cat": "Search and AI visibility"}, {"name": "keyword-research", "tier": "E", "what": "Research keywords via the connected data source: intent, gaps. Grouping → keyword-cluster.", "say": "what keywords should we target", "cat": "Search and AI visibility"}, {"name": "landing-page-audit", "tier": "E", "what": "Audit one landing page on six conversion dimensions, incl. ad message match.", "say": "why isn't this page converting", "cat": "Content and creative"}, {"name": "language-audit", "tier": "M", "what": "Audit all language versions of a site for parity and quality. Tags only → hreflang-check.", "say": "is the German site missing pages", "cat": "Content and creative"}, {"name": "language-config", "tier": "G", "what": "Configure brand languages: secondary languages, do-not-translate terms, locale formats.", "say": "never translate our product name", "cat": "Content and creative"}, {"name": "launch-ad-campaign", "tier": "E", "what": "Launch a paid ad campaign on a connected ad platform, approval-gated.", "say": "launch the Google Ads campaign", "cat": "Paid ads and budget"}, {"name": "launch-campaign", "tier": "E", "what": "Launch an approved multi-channel campaign: blocker checks, then ordered activation.", "say": "go live with the campaign", "cat": "Paid ads and budget"}, {"name": "launch-plan", "tier": "G", "what": "Plan a product launch: pre-launch, hour-by-hour launch day, follow-up, owners, risks.", "say": "plan our product launch", "cat": "Brand and strategy"}, {"name": "lead-import", "tier": "E", "what": "Import leads into a CRM with dedup, scoring and consent checks, approval-gated.", "say": "dedupe and score this lead list", "cat": "Email and CRM"}, {"name": "lead-magnet-ideas", "tier": "G", "what": "Generate 3-5 lead magnet ideas from the brand's assets, graded by effort and power.", "say": "what should we give away", "cat": "Email and CRM"}, {"name": "learn", "tier": "E", "what": "Log a marketing learning to the brand intelligence graph with confidence, deduplicated.", "say": "save this insight", "cat": "Setup, memory and tools"}, {"name": "live-dashboard", "tier": "E", "what": "Design a live Looker Studio dashboard spec with fields, filters and setup guide.", "say": "build a Looker Studio dashboard", "cat": "Analytics and reporting"}, {"name": "local-seo", "tier": "E", "what": "Build local SEO strategy: Business Profile, NAP, map pack, location pages, reviews.", "say": "rank for near me searches", "cat": "Search and AI visibility"}, {"name": "local-seo-audit", "tier": "E", "what": "Audit local SEO health by script: profile, NAP, citations, reviews, scored 0-100.", "say": "audit our local SEO", "cat": "Search and AI visibility"}, {"name": "localize-campaign", "tier": "E", "what": "Localize a whole campaign for several markets with transcreation. One text → translate-content.", "say": "take the Q3 campaign multilingual", "cat": "Content and creative"}, {"name": "loop-detect", "tier": "E", "what": "Detect growth loops in the business and model each loop's amplification by script.", "say": "what growth loops do we have", "cat": "Setup, memory and tools"}, {"name": "market-weather", "tier": "E", "what": "Rate market weather by script: economy, competition, platform and regulatory shifts, scored.", "say": "is now a good time to launch", "cat": "Research and competitors"}, {"name": "marketing-automation", "tier": "E", "what": "Design marketing automation: workflows, lead scoring, nurture triggers.", "say": "build a lead scoring model", "cat": "Email and CRM"}, {"name": "martech-audit", "tier": "G", "what": "Audit the martech stack for gaps, overlaps and wasted spend, with a consolidation plan.", "say": "audit our martech stack", "cat": "Analytics and reporting"}, {"name": "media-plan", "tier": "M", "what": "Build a paid media plan: channel split, weekly flighting, audiences, reach and frequency.", "say": "plan our Q4 ad budget", "cat": "Paid ads and budget"}, {"name": "message-test", "tier": "E", "what": "Pretest 2-6 message variants on CRM-grounded synthetic panels.", "say": "which of these headlines will win", "cat": "Analytics and reporting"}, {"name": "multilingual-score", "tier": "M", "what": "Score translated content for publication: quality, brand voice, market compliance.", "say": "is this German translation ready to publish", "cat": "Content and creative"}, {"name": "narrative-landscape", "tier": "E", "what": "Map the competitive narrative landscape and score unclaimed positioning gaps.", "say": "find us a differentiated position", "cat": "Research and competitors"}, {"name": "narrative-tracker", "tier": "E", "what": "Track the brand narrative in AI engines against desired positioning, flag misstatements.", "say": "is AI misrepresenting our brand", "cat": "Research and competitors"}, {"name": "page-seo-analysis", "tier": "G", "what": "Analyze the SEO of one URL, scored /80 with paste-ready fixes.", "say": "analyze the SEO of this page", "cat": "Search and AI visibility"}, {"name": "paid-advertising", "tier": "E", "what": "Structure or fix paid ads on Google, Meta, retail: campaigns, audiences, bidding, falling ROAS.", "say": "should we use Performance Max", "cat": "Paid ads and budget"}, {"name": "pdf-report", "tier": "G", "what": "Generate a branded PDF report: executive summary, campaign or channel review.", "say": "export this as a branded PDF", "cat": "Analytics and reporting"}, {"name": "performance-check", "tier": "E", "what": "Check live performance KPIs from connected analytics: RAG status, trends, actions.", "say": "quick performance snapshot", "cat": "Checks and compliance"}, {"name": "performance-report", "tier": "G", "what": "Write a stakeholder performance report from data. Sudden spikes → anomaly-scan.", "say": "write the monthly performance report", "cat": "Analytics and reporting"}, {"name": "pipeline-update", "tier": "E", "what": "Update CRM pipeline deals with forecast impact, behind a typed approval gate.", "say": "move this deal to negotiation", "cat": "Setup, memory and tools"}, {"name": "pr-pitch", "tier": "G", "what": "Build a PR pitch package: core pitch, outlet variations, media list, release.", "say": "pitch this story to journalists", "cat": "PR and reputation"}, {"name": "pricing-test", "tier": "E", "what": "Test 3-8 price points on CRM-grounded synthetic panels by script, find the optimum.", "say": "test these price points", "cat": "Analytics and reporting"}, {"name": "programmatic-seo", "tier": "G", "what": "Plan or audit programmatic SEO pages at scale, gated against thin content.", "say": "audit our location pages", "cat": "Search and AI visibility"}, {"name": "prompt-test", "tier": "E", "what": "A/B test content variants by eval score and declare a winner with confidence.", "say": "compare two versions of this copy", "cat": "Analytics and reporting"}, {"name": "publish-blog", "tier": "E", "what": "Publish a blog post to WordPress or Webflow with SEO metadata, approval-gated.", "say": "publish this post to WordPress", "cat": "Content and creative"}, {"name": "qbr-plan", "tier": "M", "what": "Prepare a QBR package: goals vs actuals, wins, root causes, ROI, next-quarter plan.", "say": "prepare the QBR", "cat": "Brand and strategy"}, {"name": "quality-report", "tier": "E", "what": "Report content quality trends from logged evals, with regression alerts.", "say": "is our content quality improving", "cat": "Checks and compliance"}, {"name": "rank-monitor", "tier": "E", "what": "Monitor keyword rankings with drop alerts and SERP features. Two-snapshot compare → seo-drift.", "say": "track our keyword rankings", "cat": "Search and AI visibility"}, {"name": "recall", "tier": "E", "what": "Recall past learnings for a channel or audience as a confidence-ranked playbook.", "say": "what worked last time", "cat": "Setup, memory and tools"}, {"name": "redirect-manager", "tier": "E", "what": "Create, audit and fix URL redirects on a connected CMS, approval-gated.", "say": "set up a 301 redirect", "cat": "Search and AI visibility"}, {"name": "region-config", "tier": "G", "what": "Configure a brand region: timezone, currency, compliance regimes, holidays.", "say": "set up the Japan market", "cat": "Setup, memory and tools"}, {"name": "reputation-management", "tier": "E", "what": "Run reputation programs: reviews, sentiment, brand safety. Crisis → crisis-response; one review → review-response.", "say": "get more Google reviews", "cat": "PR and reputation"}, {"name": "retargeting-strategy", "tier": "E", "what": "Design a retargeting strategy: audience windows, sequencing, frequency caps.", "say": "plan our remarketing campaigns", "cat": "Paid ads and budget"}, {"name": "review-response", "tier": "M", "what": "Draft a reply to one customer review, voice-scored, with escalation flags.", "say": "reply to this 1-star review", "cat": "PR and reputation"}, {"name": "roi-calculator", "tier": "E", "what": "Calculate campaign ROI by script: ROAS, CPA, attribution views, LTV payback.", "say": "what's the ROI on this campaign", "cat": "Analytics and reporting"}, {"name": "save-knowledge", "tier": "E", "what": "Save one piece of brand knowledge to persistent memory with dedup and tags.", "say": "store this competitor intel", "cat": "Setup, memory and tools"}, {"name": "schedule-social", "tier": "E", "what": "Schedule social posts to connected platforms at best times, approval-gated.", "say": "schedule this post for Monday", "cat": "Social and influencers"}, {"name": "search-knowledge", "tier": "E", "what": "Search the brand's stored knowledge and memory, ranked with provenance.", "say": "what are our brand voice guidelines", "cat": "Setup, memory and tools"}, {"name": "segment-audience", "tier": "E", "what": "Build audience segments in CRM, email or ad platforms with consent checks, approval-gated.", "say": "create a segment of lapsed customers", "cat": "Research and competitors"}, {"name": "send-email-campaign", "tier": "E", "what": "Send an email campaign via a connected ESP with spam and compliance checks, approval-gated.", "say": "send this newsletter to the active list", "cat": "Email and CRM"}, {"name": "send-notification", "tier": "E", "what": "Send a team notification to Slack or Intercom by urgency tier, approval-gated.", "say": "ping the team that the campaign launched", "cat": "Setup, memory and tools"}, {"name": "send-report", "tier": "E", "what": "Send a performance report to Slack, email or Sheets from connected analytics, approval-gated.", "say": "send the weekly report to Slack", "cat": "Analytics and reporting"}, {"name": "send-sms", "tier": "E", "what": "Send SMS or WhatsApp marketing with consent and quiet-hours checks, approval-gated.", "say": "send an SMS blast", "cat": "Email and CRM"}, {"name": "seo-audit", "tier": "E", "what": "Run a site-wide SEO audit into a ranked PLAN.md: technical, content, links, local. A single page → page-seo-analysis.", "say": "why did our traffic drop", "cat": "Search and AI visibility"}, {"name": "seo-drift", "tier": "E", "what": "Compare two SEO exports (Search Console, two dates): gainers, losers, drift classes.", "say": "what moved after the core update", "cat": "Search and AI visibility"}, {"name": "seo-implement", "tier": "E", "what": "Implement approved SEO fixes on a connected CMS, approval-gated.", "say": "push the audit fixes live", "cat": "Search and AI visibility"}, {"name": "seo-plan", "tier": "G", "what": "Build a 12-month organic SEO plan: four scored pillars, phased year roadmap.", "say": "build an SEO strategy", "cat": "Search and AI visibility"}, {"name": "serp-tracker", "tier": "G", "what": "Deprecated; use rank-monitor --features.", "say": "track SERP features", "cat": "Search and AI visibility"}, {"name": "share-of-voice", "tier": "E", "what": "Calculate share of voice by script vs competitors in search, social and AI.", "say": "what's our share of voice", "cat": "Research and competitors"}, {"name": "signal-mine", "tier": "G", "what": "Mine raw signals (news, threads, sales notes) into content angles.", "say": "turn this industry news into ideas", "cat": "Research and competitors"}, {"name": "simulate", "tier": "G", "what": "Simulate scenarios by Monte Carlo: P10-P90 revenue, odds of target. Quick estimate → what-if.", "say": "simulate next quarter's revenue", "cat": "Research and competitors"}, {"name": "sitemap-manager", "tier": "G", "what": "Audit or generate XML sitemaps: limits, lastmod, status codes, robots conflicts.", "say": "audit our sitemap", "cat": "Search and AI visibility"}, {"name": "social-strategy", "tier": "G", "what": "Build a social media strategy per platform: pillars, cadence, KPIs.", "say": "build our social media strategy", "cat": "Social and influencers"}, {"name": "sop-library", "tier": "E", "what": "Manage the agency SOP library: templates, assignments, compliance.", "say": "create an SOP for blog publishing", "cat": "Setup, memory and tools"}, {"name": "status", "tier": "E", "what": "Show DMP status for the active brand: profile, engagement progress, recent insights.", "say": "what brand am I on", "cat": "Brand and strategy"}, {"name": "story-mine", "tier": "G", "what": "Mine a real story like a client win into 3-5 content angles with draft openings.", "say": "is there a post in this", "cat": "Research and competitors"}, {"name": "switch-brand", "tier": "E", "what": "Switch the active brand profile for agency work and confirm the new context.", "say": "change brand to Acme", "cat": "Brand and strategy"}, {"name": "sync-memory", "tier": "E", "what": "Sync session learnings to persistent memory incrementally, with a report.", "say": "save what we learned this session", "cat": "Setup, memory and tools"}, {"name": "team-assign", "tier": "E", "what": "Assign marketing tasks to team members by role fit and workload.", "say": "who should write the Q2 email sequence", "cat": "Setup, memory and tools"}, {"name": "tech-seo-audit", "tier": "E", "what": "Audit technical SEO site-wide by script: crawl, indexation, Web Vitals. A single page → page-seo-analysis.", "say": "why isn't Google indexing my pages", "cat": "Search and AI visibility"}, {"name": "technical-seo", "tier": "E", "what": "Technical SEO fixes for devs: JS rendering (SSR, prerender), Web Vitals (LCP, INP), schema.", "say": "plan a site migration", "cat": "Search and AI visibility"}, {"name": "translate-content", "tier": "E", "what": "Translate any marketing copy, even one line, keeping brand glossary and do-not-translate names.", "say": "translate this into Japanese", "cat": "Content and creative"}, {"name": "validate-output", "tier": "E", "what": "Validate content structure against a schema: sections, word counts.", "say": "scan for leftover placeholders", "cat": "Checks and compliance"}, {"name": "validate-profile", "tier": "E", "what": "Validate the brand profile is production-ready: fields, compliance, connectors.", "say": "is the brand setup correct", "cat": "Checks and compliance"}, {"name": "verify-claims", "tier": "E", "what": "Verify copy claims by script against evidence you give; without it, lists what needs proof.", "say": "can we back up these numbers", "cat": "Checks and compliance"}, {"name": "video-packaging", "tier": "M", "what": "Package a video: title and thumbnail-text pairs that never repeat words, or critique them.", "say": "why is no one clicking this video", "cat": "Content and creative"}, {"name": "video-script", "tier": "M", "what": "Write a video script: hooks, timestamped dialogue, visual cues. Title/thumbnail → video-packaging.", "say": "write a YouTube script about X", "cat": "Content and creative"}, {"name": "webinar-plan", "tier": "G", "what": "Plan a webinar end to end: run of show, registration copy, promotion, follow-up.", "say": "plan a webinar on X", "cat": "Content and creative"}, {"name": "what-if", "tier": "G", "what": "Run a quick what-if on 2-4 budget scenarios with revenue and ROI estimates.", "say": "compare two budget splits", "cat": "Research and competitors"}, {"name": "yearly-planner", "tier": "G", "what": "Produce the Part 8 yearly planner: quarterly themes and monthly initiatives.", "say": "plan the whole year month by month", "cat": "Brand and strategy"}];
+var GOALS=[{"goal": "Set up my brand", "cmd": "/digital-marketing-pro:brand-setup", "what": "The profile every other skill reads: voice, audience, countries, competitors.", "say": "set up a new brand"}, {"goal": "Get a full marketing strategy", "cmd": "/digital-marketing-pro:engagement", "what": "The 12-part strategy for one brand, about 60 minutes.", "say": "run a full marketing engagement for ACME"}, {"goal": "Plan a campaign", "cmd": "/digital-marketing-pro:campaign-plan", "what": "A multi-channel plan with objectives, budget, timeline and KPIs.", "say": "build the Q3 campaign plan"}, {"goal": "Find out why traffic dropped", "cmd": "/digital-marketing-pro:seo-audit", "what": "A site-wide SEO audit turned into a ranked to-do plan.", "say": "why did our traffic drop"}, {"goal": "Find topics and keywords", "cmd": "/digital-marketing-pro:keyword-cluster", "what": "Groups keywords into one main page plus supporting pages.", "say": "cluster these keywords into pillar pages"}, {"goal": "Write a blog, ad, email or post", "cmd": "/digital-marketing-pro:content-engine", "what": "Drafts in your brand voice for any channel.", "say": "write a blog post about spring promotions"}, {"goal": "Turn one piece into many", "cmd": "/digital-marketing-pro:content-repurpose", "what": "One webinar, blog or podcast becomes posts, threads and emails, with a calendar.", "say": "repurpose this blog post"}, {"goal": "See how I compare with competitors", "cmd": "/digital-marketing-pro:competitor-analysis", "what": "A one-off look at 2 to 5 competitors: positioning, content, SEO, ads, pricing.", "say": "how do we stack up against X"}, {"goal": "Keep watching my competitors", "cmd": "/digital-marketing-pro:competitor-monitor", "what": "Saves a baseline and tracks changes over time.", "say": "watch my top three competitors"}, {"goal": "Write an email series", "cmd": "/digital-marketing-pro:email-sequence", "what": "Subject lines, copy, timing and segments for a full sequence.", "say": "write a welcome email sequence"}, {"goal": "Make a monthly report", "cmd": "/digital-marketing-pro:performance-report", "what": "Trends, anomalies and recommendations in one report.", "say": "produce this month's performance report"}, {"goal": "Check a draft before publishing", "cmd": "/digital-marketing-pro:check", "what": "Scores a draft for made-up facts, brand voice, structure and claims.", "say": "check this before we publish"}, {"goal": "Plan an A/B test", "cmd": "/digital-marketing-pro:ab-test-plan", "what": "Sample size per variant, days to run and stopping rules, worked out by script.", "say": "how many visitors per variant"}, {"goal": "Get found by AI assistants", "cmd": "/digital-marketing-pro:aeo-audit", "what": "Checks how ready your content is to be found and cited by AI search.", "say": "are we visible in AI answers"}, {"goal": "Build a content calendar", "cmd": "/digital-marketing-pro:content-calendar", "what": "A planned schedule of content across channels.", "say": "plan next month's content calendar"}, {"goal": "Use my ad budget better", "cmd": "/digital-marketing-pro:budget-optimizer", "what": "Suggests how to spread budget across channels.", "say": "how should we split our ad budget"}, {"goal": "Check if my ads are wearing out", "cmd": "/digital-marketing-pro:creative-health", "what": "Scores ad fatigue, predicts days left and briefs a refresh.", "say": "are our ads fatiguing"}, {"goal": "Onboard a new client", "cmd": "/digital-marketing-pro:client-onboarding", "what": "A structured first-week setup for a new client or brand.", "say": "onboard a new client"}, {"goal": "Spot customers about to leave", "cmd": "/digital-marketing-pro:churn-risk", "what": "Flags churn risk and suggests retention actions.", "say": "which customers might churn"}, {"goal": "See where everything stands", "cmd": "/digital-marketing-pro:status", "what": "One snapshot of the brand profile, runs, learnings and compliance.", "say": "show me the status"}, {"goal": "Pick up where I stopped", "cmd": "/digital-marketing-pro:resume", "what": "Restarts an interrupted long run from its last saved part.", "say": "resume my engagement"}, {"goal": "Find my files", "cmd": "/digital-marketing-pro:output-folder", "what": "Prints and opens the folder where your deliverables are saved.", "say": "where are my files"}, {"goal": "Run the quarterly review", "cmd": "/digital-marketing-pro:continuous-improvement-loop", "what": "Turns the quarter into a brief for leadership.", "say": "produce the quarterly improvement brief"}, {"goal": "Label AI images properly", "cmd": "/digital-marketing-pro:c2pa-metadata", "what": "Adds provenance information to an image so AI involvement is disclosed.", "say": "add provenance to this image"}];
+var CATS=["Brand and strategy", "Search and AI visibility", "Content and creative", "Social and influencers", "Email and CRM", "Paid ads and budget", "Analytics and reporting", "Research and competitors", "PR and reputation", "Checks and compliance", "Setup, memory and tools"];
+var TIER={E:"Runs calculations",M:"Checks quality",G:"Guides you"};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function copyText(t,btn){
+  function ok(){var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o},1400)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback()})}else{fallback()}
+  function fallback(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){btn.textContent="Select and copy"}document.body.removeChild(a)}
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.closest(".cmd")){copyText(b.parentNode.querySelector("code").textContent,b);return}
+  if(b.dataset.copy){copyText(b.dataset.copy,b)}
+});
+/* install path chooser */
+document.querySelectorAll(".chooser button").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".chooser button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  document.querySelectorAll(".path").forEach(function(p){p.classList.toggle("show",p.id==="path-"+b.dataset.path)});
+})});
+/* progress */
+var KEY="dmp-guide-progress",state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+function paint(){
+  var boxes=document.querySelectorAll("[data-chk]"),n=0;
+  boxes.forEach(function(c){var on=!!state[c.dataset.chk];c.checked=on;if(on)n++;c.closest(".step").classList.toggle("done",on)});
+  document.getElementById("bar").style.width=Math.round(n/boxes.length*100)+"%";
+  document.getElementById("done").style.display=n===boxes.length?"block":"none";
+}
+document.querySelectorAll("[data-chk]").forEach(function(c){c.addEventListener("change",function(){state[c.dataset.chk]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}paint()})});
+paint();
+/* goals */
+var goalGrid=document.getElementById("goalGrid");
+function renderGoals(q){
+  q=(q||"").toLowerCase();var out="";
+  GOALS.forEach(function(g){
+    if(q&&(g.goal+" "+g.cmd+" "+g.say+" "+g.what).toLowerCase().indexOf(q)<0)return;
+    out+='<div class="card goal"><h3>'+esc(g.goal)+'</h3><p>'+esc(g.what)+'</p><div class="say"><i>Or say</i>'+esc(g.say)+'</div><div class="mini"><code>'+esc(g.cmd)+'</code><button data-copy="'+esc(g.cmd)+'">Copy</button></div></div>';
+  });
+  goalGrid.innerHTML=out||'<div class="empty">No goal matches. Try the full list below.</div>';
+}
+document.getElementById("goalSearch").addEventListener("input",function(e){renderGoals(e.target.value)});
+renderGoals("");
+/* library */
+var cat="All",skillGrid=document.getElementById("skillGrid"),sq=document.getElementById("skillSearch");
+var catsEl=document.getElementById("cats");
+["All"].concat(CATS).forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c==="All"?"true":"false");b.addEventListener("click",function(){cat=c;catsEl.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderSkills()});catsEl.appendChild(b)});
+function renderSkills(){
+  var q=sq.value.toLowerCase().trim(),out="",n=0;
+  SKILLS.forEach(function(s){
+    if(cat!=="All"&&s.cat!==cat)return;
+    if(q&&(s.name+" "+s.what+" "+s.say).toLowerCase().indexOf(q)<0)return;
+    n++;
+    out+='<div class="card skill"><span class="tier">'+TIER[s.tier]+'</span><h3>'+esc(s.name)+'</h3><p>'+esc(s.what)+'</p>'+(s.say?'<div class="say"><i>Or say</i>'+esc(s.say)+'</div>':'')+'<div class="mini"><code>/digital-marketing-pro:'+esc(s.name)+'</code><button data-copy="/digital-marketing-pro:'+esc(s.name)+'">Copy</button></div></div>';
+  });
+  skillGrid.innerHTML=out||'<div class="empty">Nothing matches. Try a shorter word.</div>';
+  document.getElementById("count").textContent=n+" of "+SKILLS.length+" shown";
+}
+sq.addEventListener("input",renderSkills);
+renderSkills();
+</script>
+</body>
+</html>

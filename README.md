@@ -6,6 +6,8 @@ Run `/digital-marketing-pro:engagement` against each brand. Same 12-Part Strateg
 
 Open-source AI marketing plugin — **164 skills, 24 specialist agents, EU AI Act Article 50 ready, Cowork team-persistent**. Built for marketing agencies, in-house teams running 50–200 brands, and consultancies. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** + 35+ Agent Skills platforms. Maintained by [shubham-chinchalkar](https://github.com/shubham-chinchalkar).
 
+**New to this? Start with the [step-by-step beginner guide](https://shubham-chinchalkar.github.io/digital-marketing-pro/).** It needs no coding.
+
 [![Version](https://img.shields.io/badge/version-3.47.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/shubham-chinchalkar/digital-marketing-pro?style=flat&logo=github&color=yellow)](https://github.com/shubham-chinchalkar/digital-marketing-pro/stargazers)
