@@ -102,14 +102,17 @@ dl{margin:0}dt{font-weight:700;margin-top:14px;color:var(--acc)}dd{margin:3px 0 
 .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn);border-radius:99px;padding:3px 10px}
 footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);font-size:14.5px}
 .empty{padding:20px;color:var(--mute)}
+.routines ol{padding-left:20px}
+.routines .cmd{margin:6px 0}
+.routines .cmd code{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <nav class="nav"><div class="wrap"><b>Digital Marketing Pro</b>
-<a href="#what">What it is</a><a href="#install">Install</a><a href="#first">First 10 minutes</a><a href="#goals">What do you want to do?</a><a href="#library">All 164 skills</a><a href="#automation">Automation</a><a href="#safety">Safety</a><a href="#help">Help</a><a href="#about">About</a></div></nav>
+<a href="#what">What it is</a><a href="#install">Install</a><a href="#first">First 10 minutes</a><a href="#goals">What do you want to do?</a><a href="#routines">Routines</a><a href="#library">All 164 skills</a><a href="#connectors">Connectors</a><a href="#automation">Automation</a><a href="#safety">Safety</a><a href="#help">Help</a><a href="#about">About</a></div></nav>
 
 <header class="hero"><div class="wrap">
-<span class="tag">Free and open source</span>
+<span class="tag">Free and open source</span> <a class="tag" href="#coming" style="text-decoration:none">Coming soon: fully automated mode, with your approval</a>
 <h1>A marketing team that lives inside Claude.</h1>
 <p>Digital Marketing Pro gives Claude 164 ready-made marketing skills and 24 specialist roles. Describe what you need in plain words: a strategy, an SEO audit, a month of content, an email series, a report. No coding required.</p>
 <a class="btn" href="#install">Start in 5 minutes</a> <a class="btn ghost" href="#goals">See what you can ask</a>
@@ -245,6 +248,58 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);fo
 <div class="grid" id="goalGrid"></div>
 </div></section>
 
+<section id="routines"><div class="wrap">
+<h2>Ready-made routines</h2>
+<p class="lede">A single skill does one job. A routine chains a few of them for a real situation. Run the steps one at a time, in order, and let each finish before the next. Claude asks for any details it needs.</p>
+<div class="grid routines" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">
+
+<div class="card pad"><h3>New client, week one</h3><p>For agencies and consultants starting with a new client. You end up with roughly 50 to 60 documents and a draft ready for client review.</p>
+<ol>
+<li><div class="cmd"><code>/digital-marketing-pro:brand-setup</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:competitor-analysis</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:engagement</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:check</code><button>Copy</button></div></li>
+</ol></div>
+
+<div class="card pad"><h3>Quarterly business review</h3><p>For the last week of a quarter. A stakeholder-ready review with anomalies, attribution changes, competitor moves and next-quarter recommendations.</p>
+<ol>
+<li><div class="cmd"><code>/digital-marketing-pro:performance-report</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:attribution-report</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:competitor-monitor</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:continuous-improvement-loop</code><button>Copy</button></div></li>
+</ol></div>
+
+<div class="card pad"><h3>One-week SEO sprint</h3><p>Find the weakest area, choose topics, close link gaps, write the key pages, then check what moved a month later.</p>
+<ol>
+<li><div class="cmd"><code>/digital-marketing-pro:seo-plan</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:keyword-cluster</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:backlink-gap</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:content-engine</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:check</code><button>Copy</button></div></li>
+<li>About 30 days later: <div class="cmd"><code>/digital-marketing-pro:seo-drift</code><button>Copy</button></div></li>
+</ol></div>
+
+<div class="card pad"><h3>Check before you publish</h3><p>Run this on every campaign. It looks for invented facts, off-brand voice and risky claims, and can sign an image with a provenance label.</p>
+<ol>
+<li><div class="cmd"><code>/digital-marketing-pro:check</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:c2pa-metadata</code><button>Copy</button></div></li>
+</ol></div>
+
+<div class="card pad"><h3>AI creative with the right disclosure</h3><p>For every AI-generated image or influencer brief. The briefs include the disclosure wording required in the EU and by the FTC.</p>
+<ol>
+<li><div class="cmd"><code>/digital-marketing-pro:ad-creative</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:influencer-creator</code><button>Copy</button></div></li>
+</ol></div>
+
+<div class="card pad"><h3>Wire up automation <span class="tag">Advanced</span></h3><p>For people who connect their own tools. It shows what is ready, then prepares real actions that wait for your yes.</p>
+<ol>
+<li><div class="cmd"><code>/digital-marketing-pro:doctor</code><button>Copy</button></div></li>
+<li><div class="cmd"><code>/digital-marketing-pro:execute-action</code><button>Copy</button></div></li>
+</ol></div>
+
+</div>
+</div></section>
+
 <section id="library"><div class="wrap">
 <h2>Everything it can do</h2>
 <p class="lede">All 164 skills, searchable. Click Copy to get the command, then paste it into Claude. Each one also answers to plain words, shown under "Or say".</p>
@@ -252,6 +307,73 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);fo
 <div class="chips" id="cats" role="group" aria-label="Filter by topic"></div>
 <div class="grid" id="skillGrid"></div>
 <p style="color:var(--mute);font-size:14px;margin-top:14px">Labels: <span class="tier">Runs calculations</span> uses scripts for the maths, <span class="tier">Checks quality</span> goes through the quality checks, <span class="tier">Guides you</span> gives structured guidance. This list is a snapshot of version 3.47.0.</p>
+</div></section>
+
+<section id="connectors"><div class="wrap">
+<h2>Connectors: link it to your other tools</h2>
+<p class="lede">A connector lets Claude look at your real numbers in another tool, such as Google Analytics or HubSpot, instead of you copying and pasting them. Their technical name is MCP, short for Model Context Protocol. You can ignore that name.</p>
+
+<div class="note ok"><b>You do not need any connector to start.</b> All 164 skills work without one. Nothing is connected until you set it up yourself, and a connector that is switched off or missing its key is simply skipped.</div>
+
+<h3>Why bother?</h3>
+<table>
+<tr><th>Task</th><th>Without a connector</th><th>With one</th></tr>
+<tr><td>Performance report</td><td>A framework filled with industry benchmarks, or numbers you paste in</td><td>Real figures from Google Analytics, Search Console and your ad platforms</td></tr>
+<tr><td>Spotting problems</td><td>Not possible, because there is nothing to watch</td><td>Flags unusual changes in traffic, sign-ups or spend</td></tr>
+<tr><td>Competitor and keyword research</td><td>You supply the data</td><td>Live keyword and link data from tools like Ahrefs</td></tr>
+<tr><td>Campaigns that use customer data</td><td>You describe your pipeline</td><td>Your CRM, such as HubSpot, supplies contacts and deals</td></tr>
+<tr><td>Email results</td><td>Best-practice guidance</td><td>Real opens, clicks and bounces from your email tool</td></tr>
+<tr><td>Sharing reports</td><td>Reports stay in the chat</td><td>Sent to Slack, Notion or Google Sheets for your team</td></tr>
+</table>
+
+<h3>Which ones first?</h3>
+<p>If you only add a few, this order gives the most value for the effort:</p>
+<ol>
+<li><b>Google Analytics 4</b>: real performance data for almost every skill.</li>
+<li><b>Google Search Console</b>: your organic search picture, paired with Analytics.</li>
+<li><b>Your main ad platform</b>: Google Ads, Meta or LinkedIn, whichever you spend most on.</li>
+<li><b>Your CRM</b>: for example HubSpot, to tie plans to real pipeline.</li>
+<li><b>Google Sheets</b>: to export and share reports.</li>
+</ol>
+
+<h3>How to connect one</h3>
+<div class="card step"><div class="body" style="margin-left:0">
+<ol>
+<li><b>Ask Claude.</b> It checks what is available and gives you the exact steps for that tool.
+<div class="cmd"><code>/digital-marketing-pro:connect</code><button>Copy</button></div>
+Or say it in plain words: <i>"connect Google Ads"</i>.</li>
+<li><b>Get your access.</b> Most tools ask you to sign in with your account. Others give you a key (a long secret code) from their settings page. Some need an extra permission, such as a read-only "viewer" role.</li>
+<li><b>Keep keys out of the chat.</b> The plugin never asks for a key in the conversation. In Claude Code you store keys as environment variables on your own computer. In Cowork, add web-based connectors through Claude's own settings. Google Drive and Google Docs connect from Claude's Settings, under Integrations.</li>
+<li><b>Check it worked.</b> This lists what is connected and what each one unlocks:
+<div class="cmd"><code>/digital-marketing-pro:integrations</code><button>Copy</button></div>
+And this shows which actions are ready to run and which still need setup:
+<div class="cmd"><code>/digital-marketing-pro:doctor</code><button>Copy</button></div></li>
+</ol>
+<p>Then test it: ask something that needs the data, such as <i>"Pull my website traffic for the last 30 days"</i>. If the connector works you get real numbers. If not, you get benchmark-based guidance instead.</p>
+</div></div>
+
+<h3>What is on the shelf</h3>
+<p>There are up to 43 ready-to-copy connector entries, grouped here. Each entry names who runs it.</p>
+<table>
+<tr><th>Kind</th><th>Examples</th></tr>
+<tr><td>Search and competitor data</td><td>Ahrefs, Similarweb, DataForSEO, SearchApi, SerpApi, cloro</td></tr>
+<tr><td>AI visibility tracking</td><td>Profound, Peec AI, Otterly.AI, Scrunch AI</td></tr>
+<tr><td>Customers, revenue and email</td><td>HubSpot, Stripe, Klaviyo, Amplitude</td></tr>
+<tr><td>Team tools</td><td>Slack, Notion, Asana, Webflow, Canva, Figma, Gmail, Google Calendar</td></tr>
+<tr><td>Advertising</td><td>Meta Ads, Google Ads (read-only), Amazon Ads (partners only), plus a few combined ad tools</td></tr>
+<tr><td>Bridges to other apps</td><td>Pipedream, Composio, Zapier and Make, used for Google Analytics, Search Console, Sheets, Drive, Mailchimp, LinkedIn and Salesforce</td></tr>
+<tr><td>Image and video</td><td>fal.ai, Replicate</td></tr>
+</table>
+<p>Agencies running several clients can keep separate keys for each client and switch between them with <code>/digital-marketing-pro:credential-switch</code>. It checks the keys first and asks for your approval. To link a tool that is not on the shelf, use <code>/digital-marketing-pro:add-integration</code>.</p>
+
+<div class="note warn"><b>Know before you connect.</b>
+<ul>
+<li>Your connected tools bill you directly, as they always do. Claude usage is separate.</li>
+<li>The bridge tools (Pipedream, Composio, Zapier, Make) are run by other companies, so your data passes through them. Check each entry's operator before you use one.</li>
+<li>Cowork runs only web-based connectors. A few local ones work in Claude Code only.</li>
+<li>Prefer read-only access where it exists, and keep connectors that can change your ad accounts or CRM out of scheduled jobs.</li>
+<li>Anything that sends, publishes or spends still waits for your typed yes. See <a href="#safety">Safety</a>.</li>
+</ul></div>
 </div></section>
 
 <section id="automation"><div class="wrap">
@@ -263,6 +385,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);fo
 <div class="card pad"><h3>Scheduled reports</h3><p>You can set up five read-only jobs in Claude's scheduler: weekly SEO drift, competitor alerts, a monthly content-decay scan, a monthly AI-visibility snapshot and a weekly agent-readiness check. They report and never change anything. <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro/blob/main/docs/ALWAYS-ON-RECIPES.md">Ready-made prompts are here.</a></p></div>
 <div class="card pad"><h3>Always needs your yes</h3><p>Sending email, publishing, spending money, updating your CRM and launching ads. A scheduled job cannot approve these, by design.</p></div>
 </div>
+<div class="note" id="coming" style="margin-top:22px"><b>Coming soon: fully automated mode, with your approval.</b> I am working on a version that carries out the routine work from start to finish, such as monitoring, reports and drafts, on a schedule you choose. It will stop and ask before anything goes live. Today's rules do not change in the meantime: you approve every send, publish and spend. It is not released yet and there is no date. Watch the <a href="https://github.com/shubham-chinchalkar/digital-marketing-pro">repository</a> for updates.</div>
 <div class="note warn"><b>Heads up for scheduled jobs.</b> Cloud schedulers cannot see files on your laptop, so give a job its input files in the place it runs. Keep ad-account and CRM connectors out of scheduled jobs.</div>
 </div></section>
 
